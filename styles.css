@@ -59,12 +59,8 @@ a{color:inherit}
 .head-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
 
 .brand{
-  display:flex;align-items:baseline;gap:10px;
   text-decoration:none;font-weight:600;letter-spacing:.01em;
-}
-.brand-en{
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--faint);font-weight:400;
+  font-size:15px;
 }
 
 .nav{display:flex;align-items:center;gap:26px;font-size:14px}
@@ -78,11 +74,33 @@ a{color:inherit}
 .nav-gh:hover svg{opacity:1}
 @media (max-width:620px){
   .nav a:not(.nav-gh){display:none}
-  .brand-en{display:none}
 }
 
 /* ---------- hero ---------- */
-.hero{padding:104px 0 84px;border-bottom:1px solid var(--line)}
+/* 主视觉：把壁纸压成朦胧底，再用渐变收到页面底色，保证文字对比度 */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:104px 0 84px;
+  border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:"";
+  position:absolute;left:-10%;right:-10%;top:-34%;height:150%;
+  background:url("bg.jpg") center 34%/cover no-repeat;
+  filter:blur(26px) brightness(.92) saturate(1.18);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.18) 78%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.18) 78%,transparent 100%);
+  z-index:-2;
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(760px 460px at 30% 44%,rgba(9,10,12,.62),rgba(9,10,12,.12) 72%),
+    linear-gradient(180deg,rgba(9,10,12,.26) 0%,rgba(9,10,12,.34) 52%,rgba(9,10,12,.74) 82%,var(--bg) 100%);
+  z-index:-1;
+}
+.hero > .wrap{position:relative}
 .kicker{
   display:flex;align-items:center;gap:10px;
   margin:0 0 26px;
