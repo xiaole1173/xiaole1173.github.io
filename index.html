@@ -35,6 +35,7 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><span class="sharp"></span><span class="soft"></span></div>
     <div class="wrap">
       <p class="kicker"><span class="dot"></span>STUDENT DEVELOPER · VIBE CODING</p>
       <h1>把想法做成<br>能跑起来的东西。</h1>
@@ -133,5 +134,40 @@
     <p class="foot-note">由 GitHub Pages 托管 · 背景图由作者提供 · 不加载任何第三方脚本或字体</p>
   </div>
 </footer>
+
+<script>
+/* 滚动联动：页面在顶部时背景最清晰，向下滑动逐渐变虚、变淡（只改 opacity 与位移，不逐帧重算模糊） */
+(function(){
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var frame = 0;
+
+  function paint(){
+    frame = 0;
+    if (reduce.matches){
+      hero.style.removeProperty('--sa');
+      hero.style.removeProperty('--sb');
+      hero.style.removeProperty('--bg-shift');
+      return;
+    }
+    var span = Math.max(320, Math.min(window.innerHeight * 0.85, 700));
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var p = Math.min(1, Math.max(0, y / span));
+    var sharp = Math.max(0, 1 - p / 0.45);
+    var soft = p < 0.45 ? (p / 0.45) : Math.max(0, 1 - (p - 0.45) / 0.55);
+    hero.style.setProperty('--sa', sharp.toFixed(3));
+    hero.style.setProperty('--sb', soft.toFixed(3));
+    hero.style.setProperty('--bg-shift', (-p * 28).toFixed(1) + 'px');
+  }
+
+  function onScroll(){ if (!frame) frame = window.requestAnimationFrame(paint); }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
+  paint();
+})();
+</script>
 </body>
 </html>
