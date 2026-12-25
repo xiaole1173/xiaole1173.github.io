@@ -5214,3 +5214,49 @@ html.js .hero__line--glow .char {
     font-size: 12.5px;
   }
 }
+
+/* ==========================================================================
+   15. 四卡同排（2026-12-25 晚：作品区保留课表小岛作为独立卡片）
+   仅在桌面（≥1250px）生效，保证四张卡同排且整区仍在一屏内；移动端沿用单列默认样式。
+   ========================================================================== */
+@media (min-width: 1250px) {
+  .wk__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .wk__grid .pc__body { padding: 15px 16px 16px; }
+  .wk__grid .pc__title { font-size: 1.32rem; margin-bottom: 6px; }
+  .wk__grid .pc__title-en,
+  .wk__grid .pc__title-zh { font-size: 8.5px; letter-spacing: .1em; }
+  .wk__grid .pc__desc { font-size: 12.6px; line-height: 1.66; margin-bottom: 9px; }
+  .wk__grid .pc .tech-list { gap: 5px; margin-bottom: 9px; }
+  .wk__grid .pc .tech-list li { padding: 3px 7px; font-size: 9.6px; }
+  .wk__grid .pc__note { margin-bottom: 9px; padding: 6px 9px; font-size: 10.8px; line-height: 1.5; }
+  .wk__grid .pc .btn--sm { min-height: 40px; padding-inline: 10px; font-size: 12.6px; gap: 5px; }
+  .wk__grid .pc .btn__icon { width: 13px; height: 13px; }
+  .wk__grid .pc__license { font-size: 8.4px; }
+  .wk__grid .pc__meta { font-size: 9px; gap: 6px; margin-bottom: 6px; }
+
+  /* 课表小岛：装饰手机与标注缩进 144px 视觉带，避免裁切 */
+  .wk__grid .pc-island__glyph { font-size: 76px; left: 2%; }
+  .wk__grid .pc-island__orbit { width: 166px; height: 54px; margin: -27px 0 0 -83px; }
+  .wk__grid .pc-island__tile--a { width: 17px; height: 17px; }
+  .wk__grid .pc-island__tile--b { width: 14px; height: 14px; }
+  .wk__grid .pc-phone {
+    width: 62px; height: 114px; margin-left: -31px; top: 7px;
+    padding: 8px 4px 7px; border-radius: 13px;
+  }
+  .wk__grid .pc-phone__speaker { top: 3px; width: 13px; height: 2.5px; margin-left: -6.5px; }
+  .wk__grid .pc-phone__home { bottom: 2px; width: 15px; height: 2px; margin-left: -7.5px; }
+  .wk__grid .pc-phone__grid { gap: 2px; }
+  .wk__grid .pc__fig { font-size: 7.4px; left: 9px; bottom: 5px; letter-spacing: .09em; }
+
+  /* 窗口类视觉：窄卡里只保留窗口名，避免顶栏文字被截断 */
+  .wk__grid .pc-win { width: min(90%, 296px); }
+  .wk__grid .pc-win__meta { display: none; }
+  .wk__grid .pc-win__name { font-size: 7.4px; letter-spacing: .1em; }
+  .wk__grid .pc-win__bar { height: 21px; padding: 0 8px; gap: 5px; }
+  .wk__grid .pc-win__view { height: calc(100% - 21px); }
+  .wk__grid .pc-win__view img { object-position: center 38%; }
+}

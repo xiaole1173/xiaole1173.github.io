@@ -17,9 +17,9 @@
 ## 内容约定
 
 - 只以昵称 **xiaole1173** 署名：页面里不出现真名、学号、邮箱、联系方式、本机路径、真实课表或私有仓库内容。
-- 作品区为「**一个个人项目，两个团队项目**」，最后同步于 2026-12-25（晚）：
+- 作品区为「**两个个人项目，两个团队项目**」，最后同步于 2026-12-25（晚）：
   - **KeyFlow 键流**（个人项目 · 网页应用 · 在线可玩）：源码 <https://github.com/xiaole1173/keyflow>，在线试玩 <https://xiaole1173.github.io/keyflow/>。英文 WPM / 准确率 / 12 课键位进阶 / 节奏训练 / 自适应难度 / 弱点复盘 / 徽章；另含独立中文练习（汉字/分钟）。零构建、零依赖、零网络请求；作者署名 **影之风**，中文素材为作者原创小说节选（© 2026 影之风）。
-  - **课表小岛**（个人项目 · GBU 专用 · Android）：<https://github.com/xiaole1173/gbu-kebiao-island>，APK 下载指向 Release `v9`（v0.3.6）；自 2026-12-25 起移入页面底部「更多」一行，仍可直达。
+  - **课表小岛**（个人项目 · GBU 专用 · Android）：<https://github.com/xiaole1173/gbu-kebiao-island>，APK 下载指向 Release `v9`（v0.3.6）。
   - **Shadow Launcher**（团队项目 · 开源团队 `ShadowLauncher-Dev-Team`）：我的角色是「项目负责人兼主开发」。源码指向当前活跃主仓库 `Shadow-Launcher-UI-Next`，下载指向 Release `v1.0.1`，另有官网 <https://shadowlauncher.cn>。不再把已归档的旧仓库当主链接。
   - **Silicon Civilization / 硅基文明**（团队项目 · `vibe coding五里香` · GBU GEC019F 课程项目）：共享仓库 <https://github.com/xiaole1173/silicon-civilization>；页面标明我的贡献：组长 · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理（口径与团队宣传册/研究报告一致）。
 - 三者都不是网页应用，**暂不提供在线演示页**，页面也不放假的 demo 按钮：课表小岛与 Shadow Launcher 给源码 + 发行版下载，Silicon Civilization 给源码并注明需本地部署。
