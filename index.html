@@ -60,18 +60,8 @@
         <div class="hero__scan"></div>
       </div>
 
-      <p class="hero__rail" aria-hidden="true"><span>MIDNIGHT SIGNAL</span><i></i><span>PORTFOLIO / 2026</span></p>
-
       <div class="hero__inner">
         <div class="hero__copy">
-          <div class="hero__kicker hero-reveal" style="--d: 160ms">
-            <span class="hero__kicker-role">STUDENT DEVELOPER</span>
-            <span class="hero__kicker-sep" aria-hidden="true"></span>
-            <span>AI AGENT</span>
-            <span class="hero__kicker-sep" aria-hidden="true"></span>
-            <span>QT · ANDROID</span>
-          </div>
-
           <h1 class="hero__title" id="hero-title" aria-label="把想法做成能跑起来的东西。">
             <span class="hero__line" aria-hidden="true"><span class="char" style="--i:0">把</span><span class="char" style="--i:1">想</span><span class="char" style="--i:2">法</span><span class="char" style="--i:3">做</span><span class="char" style="--i:4">成</span></span>
             <span class="hero__line hero__line--glow" aria-hidden="true"><span class="char" style="--i:5">能</span><span class="char" style="--i:6">跑</span><span class="char" style="--i:7">起</span><span class="char" style="--i:8">来</span><span class="char" style="--i:9">的</span></span>
@@ -91,15 +81,6 @@
               <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
             </a>
           </div>
-        </div>
-
-        <div class="hero__footer hero-reveal" style="--d: 1400ms">
-          <a class="scroll-cue" href="#about">
-            <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
-            <span class="scroll-cue__text">向下滚动</span>
-          </a>
-          <p class="hero__status"><span class="status-dot" aria-hidden="true"></span><span>持续开发中 — Shadow Launcher</span></p>
-          <p class="hero__edition" aria-hidden="true">MIDNIGHT SIGNAL / 001</p>
         </div>
       </div>
     </section>
@@ -141,22 +122,14 @@
     <section class="about section" id="about" aria-labelledby="about-title">
       <div class="about__ambient" aria-hidden="true"></div>
       <div class="container">
-        <header class="section-top" data-reveal>
-          <div class="section-marker">
-            <span class="section-marker__num">01</span>
-            <span class="section-marker__label">ABOUT / 关于</span>
-          </div>
-          <span class="section-top__aside">人 / 原则 / 工具</span>
-        </header>
-
         <div class="about__grid">
           <div class="about__bio" data-reveal style="--reveal-delay: 80ms">
-            <p class="micro-label">PROFILE / 关于我</p>
+            <h2 class="about__heading" id="about-title">关于我</h2>
             <p class="about__lead">我在大湾区大学读书。课业不轻，能花在自己项目上的时间有限，所以更倾向于先把东西做成能跑的最小版本，再看要不要继续往下做——不求一开始就完整。</p>
             <p class="about__text">我对 AI Agent、网页工具、桌面应用和移动端小工具感兴趣。能自己折腾的时间不算多，所以更看重把东西真的跑起来——大部分实现，是和 AI 一起写出来的。</p>
 
             <div class="toolkit">
-              <p class="toolkit__label"><span>常用技术栈</span><span class="toolkit__en">TOOLKIT</span></p>
+              <p class="toolkit__label">常用技术栈</p>
               <ul class="chip-list" aria-label="常用技术栈">
                 <li>Python</li>
                 <li>C++ / Qt</li>
@@ -167,11 +140,7 @@
           </div>
 
           <div class="about__principle" data-reveal style="--reveal-delay: 170ms">
-            <div class="principle__meta">
-              <span class="principle__meta-label">PRINCIPLE / 工作原则</span>
-              <span class="principle__meta-line" aria-hidden="true"></span>
-              <span class="principle__meta-mark" aria-hidden="true">01—02</span>
-            </div>
+            <h2 class="about__heading">工作原则</h2>
             <p class="principle__lead">做多智能体实验时，我学到一条原则，也一直沿用到现在：</p>
 
             <h2 class="principle" id="about-title" aria-label="确定性的部分，交给代码。开放的部分，交给模型。">
@@ -180,12 +149,6 @@
             </h2>
 
             <p class="principle__note">规则、状态和边界由程序守住，语言与创意交给模型。出了问题，还能复现、回放、审计。</p>
-
-            <div class="principle__coords" aria-hidden="true">
-              <span>RULES</span><span>STATE</span><span>BOUNDARY</span>
-              <i></i>
-              <span>LANGUAGE</span><span>CREATIVITY</span>
-            </div>
           </div>
         </div>
       </div>
@@ -199,11 +162,7 @@
       <div class="container wk__inner">
         <header class="wk__head" data-reveal>
           <div class="wk__head-left">
-            <div class="section-marker">
-              <span class="section-marker__num">02</span>
-              <span class="section-marker__label">SELECTED WORK / 作品</span>
-            </div>
-            <h2 class="wk__title" id="work-title"><span>做出来，</span><span class="text-grad">跑起来。</span></h2>
+            <h2 class="wk__title" id="work-title"><span class="wk__title-main">作品</span><span class="wk__title-tag">做出来，<span class="text-grad">跑起来。</span></span></h2>
           </div>
           <div class="wk__head-right">
             <p class="wk__intro">两个个人项目，两个团队项目。从浏览器里的打字训练器、桌面启动器到多智能体实验台，源码都在 GitHub。</p>
@@ -418,17 +377,12 @@
 
     <div class="container site-footer__inner">
       <div class="site-footer__main" data-reveal>
-        <div class="section-marker section-marker--footer">
-          <span class="section-marker__num">END</span>
-          <span class="section-marker__label">TRANSMISSION / 未完待续</span>
-        </div>
         <h2 class="site-footer__title" id="footer-title">下一个想法，<br>也要 <span class="text-grad">跑起来。</span></h2>
         <a class="github-cta" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 xiaole1173（新窗口打开）">
           <span class="github-cta__icon" aria-hidden="true">
             <img class="github-cta__avatar" src="assets/avatar.png" width="32" height="32" alt="" decoding="async">
           </span>
           <span class="github-cta__text">
-            <small>FIND ME ON GITHUB</small>
             <strong>github.com/xiaole1173</strong>
           </span>
           <span class="github-cta__arrow" aria-hidden="true">

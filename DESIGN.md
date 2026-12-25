@@ -4,6 +4,7 @@
 > 一句话：雨夜蓝调里的哑光黑蓝作品集——人物与文字都在低照度暗部，靠字阶、留白与材质区分层次，不靠荧光。
 >
 > **最终生效版本：2026-12-25 晚「去荧光 / 哑光黑蓝」修订（§14）。** 影反馈不喜欢网页荧光效果，并希望用他的 GitHub 头像替代意味不明的信号图标。§1–§13 记录设计演进与仍有效的布局/结构；凡涉及大面积光晕、标题流光、按钮扫光/发光、卡片 Spotlight、蓝色外发光的旧描述，均以 §14 为准（相关旧规则已被 §14 覆盖）。作品区最终布局为 **两列两行大卡 + 真实界面整图**（§15：KeyFlow / 课表小岛 / Shadow Launcher / Silicon Civilization 四张卡，桌面一行两张、共两行；不加假窗口标题栏，真实截图整图显示）。
+> **2026-12-25 深夜 §16：去微型装饰字**——hero 的英文 kicker / 竖排 rail / 底部小字行、About 与 Work 的眉标、页脚 END / FIND ME 小字、卡片编号与英文副标全部移除；About 两栏用大字「关于我」「工作原则」，作品区用大字「作品」+ 副句；卡片说明字提升到 12–13px。
 
 ---
 
@@ -82,7 +83,7 @@
 | Section 大标题 | `clamp(3rem, 6.25vw, 5.8rem)` | 「做出来，跑起来。」 |
 | 卡片标题 H3（紧凑版） | `clamp(1.5rem, 1.72vw, 1.72rem)`（矮屏 `1.45rem`） | 课表小岛 / Shadow Launcher / Silicon Civilization |
 | 正文 | 16px（`1.6rem` 内文 18–20px） | 行高 1.8 |
-| 微标签 | 9.5–12px 等宽大写、`letter-spacing: .14em–.2em` | 仅装饰性索引，不承载必读信息 |
+| 辅助文字 | 12–13px 正文族，不用微型等宽大写做装饰索引（2026-12-25 §16：eyebrow / 编号角标 / 英文副标已清理） | 卡片说明、标签等必读辅助信息 |
 
 ## 4. Component Stylings
 
@@ -143,7 +144,7 @@
 - **Hero**：满幅背景 + 左对齐文案；三行标题占左侧约 0–45%，人物固定在右侧；底部三栏状态行（滚动提示 / 当前状态 / 版本号）。
 - **About**：左右对开，中轴 1px 发丝线（`rgba(...)`），左栏人设 + 技术栈，右栏巨型原则宣言（01/02 边注 + 规则说明 + 坐标式边注）。
 - **Work（两列两行大卡 + 真实界面整图，`#work` / `.wk`）**：2026-12-25 四卡同排后影反馈「太小了，图片都看不清」→ 改两列两行；再反馈「假窗口标题栏画蛇添足、Shadow 没显示完整主界面」→ 去掉全部假窗框，直接放真实界面整图。整区约 1753px（卡片高 750px），不再追求一屏。
-  - 区块头 `.wk__head`：左侧行标 `02 SELECTED WORK / 作品` + 标题「做出来，跑起来。」（`clamp(2.5rem, 4vw, 3.55rem)`）；右侧导语 + 「全部源码」胶囊；底部 1px 发丝线；`padding-bottom: 14px`。
+  - 区块头 `.wk__head`：左侧大标题「作品」（`.wk__title-main`，`clamp(2.4rem, 4.1vw, 3.6rem)`）+ 副句「做出来，跑起来。」（20.8px 可读字号），不再有微型英文眉标；右侧导语 + 「全部源码」胶囊；底部 1px 发丝线；`padding-bottom: 14px`。
   - 网格 `.wk__grid`：`≥1250px` 为**两列等宽** `repeat(2, minmax(0, 1fr))`、两行，`gap: 22px 24px`，`margin-top: 20px`；卡宽约 628px（1440 / 1852 视口，容器 1280）；`<1250px` 单列堆叠（`gap: 16px`）。
   - 桌面 §15 大卡排版：视觉带统一 420px（矮屏同样 420px），`.pc__shot` 以 `object-fit: contain` 完整显示整张截图，无假窗框；课表小岛竖屏实拍 305×387 居中；正文内边距 22/26/24px，标题 1.72rem、描述 14.5px、chips 11px、说明条 12.5px、按钮 44px。
   - 实测整区高度：1440×900 / 1852×871 为 1753px（卡片高 750px）；1366×768 为 1673px；1280×800 为 1695px（第二行卡片 775px）；1534×713 为 1673px；一行两张、共两行。
@@ -256,7 +257,7 @@
 ### 14.3 图标去歧义（GitHub 头像）
 
 - **导航品牌标**：原「信号弧」`<svg class="brand__mark">` 删除，替换为 `<img class="brand__avatar" src="assets/avatar.png" width="26" height="26">`，`border-radius: 8px`；头像取自 GitHub 账号 `xiaole1173`（`avatars.githubusercontent.com/u/204368522`），218×218，已把透明背景压平成白底，避免在深色导航上黑方块不可见。
-- **页脚 GitHub CTA**：原 octocat 图标换成同一头像 `32×32`（`.github-cta__avatar`，圆角 8px）；文字仍是 `FIND ME ON GITHUB / github.com/xiaole1173`，语义明确。
+- **页脚 GitHub CTA**：原 octocat 图标换成同一头像 `32×32`（`.github-cta__avatar`，圆角 8px）；§16 起只保留 `github.com/xiaole1173`（去掉 FIND ME ON GITHUB 小字与 END / TRANSMISSION 眉标）。
 - **Favicon**：`<link rel="icon" href="assets/avatar.png" type="image/png">`；旧 `assets/favicon.svg`（信号弧）已删除。
-- **Hero 小标签**：去掉开头的四根跳动信号条 `.signal-bars`；顶部状态行保留极小的静态圆点 +「持续开发中 — Shadow Launcher」，去掉蓝色发光与扩散圈动画。
+- **Hero 小标签**：§14 已去掉跳动信号条；§16（2026-12-25 深夜）进一步把英文 kicker、竖排 rail、底部「向下滚动 / 持续开发中 / MIDNIGHT SIGNAL 001」小字行全部删除，首屏只保留大标题、介绍与两个按钮。
 - 其余图标均为通用含义：GitHub octocat（查看源码）、向下箭头（下载）、右上箭头（外链）、向下箭头/鼠标（向下滚动）、对勾（特性列表）；无自创意味不明图标、无 emoji。

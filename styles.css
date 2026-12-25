@@ -5301,3 +5301,100 @@ html.js .hero__line--glow .char {
   .wk__grid .pc .btn__icon { width: 15px; height: 15px; }
   .wk__grid .pc__license { font-size: 9.5px; }
 }
+
+/* ==========================================================================
+   16. 清理微型装饰字（2026-12-25 深夜 影反馈）
+   · 删掉 hero 的英文 kicker / 竖排 rail / 底部小字行、各区块的米粒字号 eyebrow、
+     编号角标、英文小标签；每个区块用清楚可读的中文标题。
+   · 项目卡里的说明字/角标字号提高到 12–13px 可读，去掉装饰性的编号与英文副标。
+   ========================================================================== */
+
+/* ---- Hero：只留大标题、介绍与按钮，去掉底部小字行 ---- */
+.hero__inner { justify-content: center; }
+.hero__copy { margin-block: 0; padding-block: 0; }
+
+/* ---- About：两栏各一个清楚的大标题，去掉顶部 eyebrow ---- */
+.about__grid { margin-top: 0; }
+
+.about__heading {
+  margin: 0 0 22px;
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.about__principle .about__heading { margin-bottom: 24px; }
+.principle__pair::before { display: none !important; }
+.toolkit__label { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.toolkit__en { display: none; }
+
+/* ---- Work：大字「作品」+ 可读副句 ---- */
+.wk__head-left { gap: 0; }
+.wk__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.wk__title .wk__title-main {
+  font-size: clamp(2.4rem, 4.1vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.wk__title .wk__title-tag {
+  color: var(--text-2);
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* ---- 项目卡：去掉装饰编号与英文副标，说明文字调到可读字号 ---- */
+.wk__grid .pc__num,
+.wk__grid .pc__title-en { display: none; }
+.wk__grid .pc__meta {
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wk__grid .pc__badge {
+  padding: 2px 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.wk__grid .pc__title-zh {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wk__grid .pc .tech-list li { font-size: 12px; }
+.wk__grid .pc__note { font-size: 13px; line-height: 1.65; }
+.wk__grid .pc__note-k {
+  margin-right: 6px;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wk__grid .pc__license {
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.wk__grid .pc .btn__version { font-size: 10.5px; }
