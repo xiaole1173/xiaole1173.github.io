@@ -5216,10 +5216,52 @@ html.js .hero__line--glow .char {
 }
 
 /* ==========================================================================
-   15. 两列两行大卡（2026-12-25 晚：影反馈四卡同排太小、截图看不清）
-   桌面（≥1250px）：一行两张、共两行；卡宽约 628px，视觉带放大到 280px，
-   截图窗口宽 536px，界面细节清晰可辨。移动端/平板沿用单列默认样式。
+   15. 两列两行大卡 + 真实界面整图（2026-12-25 深夜：影反馈）
+   · 去掉所有假窗口标题栏（原来的圆点 + 英文窗口名那一条），不再画蛇添足。
+   · 卡片顶部直接放真实截图：桌面三张（KeyFlow / Shadow Launcher / Silicon
+     Civilization）整图完整显示、不裁切；课表小岛用影授权的真实周课表实拍
+     （竖屏 1080×1374 核心区，只含课程/教室与时间，不含教师姓名）。
+   · 桌面 ≥1250px：一行两张、共两行；视觉带 420px，截图 object-fit: contain。
+   · 手机/平板单列：横图按原始比例铺满卡宽；竖屏实拍定高居中。
    ========================================================================== */
+.wk__grid .pc__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #050a14;
+}
+
+.wk__grid .pc__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .65s var(--ease-out);
+}
+
+/* 课表小岛：真实周课表实拍（竖屏），深蓝底 + 圆角细边，不加任何假外壳 */
+.wk__grid .pc__visual--island {
+  background:
+    radial-gradient(ellipse 58% 66% at 50% 42%, rgba(var(--c-blue), 0.22), transparent 72%),
+    linear-gradient(180deg, #0a1628 0%, #060d18 100%);
+}
+
+.wk__grid .pc__shot--phone {
+  width: auto;
+  height: clamp(252px, 34vw, 360px);
+  max-width: 82%;
+  margin: 18px 0;
+  border: 1px solid rgba(var(--c-ice), 0.20);
+  border-radius: 14px;
+  box-shadow:
+    0 22px 40px -20px rgba(0, 0, 0, 0.9),
+    0 10px 22px -14px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
+
 @media (min-width: 1250px) {
   .wk__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5227,53 +5269,21 @@ html.js .hero__line--glow .char {
     margin-top: 20px;
   }
 
-  /* 视觉带：从 144px 放大到 280px */
-  .wk__grid .pc__visual {
-    height: 280px;
+  /* 视觉带：420px 统一高度；截图 contain 完整显示，不裁切任何一边 */
+  .wk__grid .pc__visual { height: 420px; }
+  .wk__grid .pc__shot {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
   }
-
-  /* 真实界面截图窗框：宽 536px，整张 KeyFlow 截图刚好完整显示 */
-  .wk__grid .pc-win {
-    width: min(88%, 536px);
-    height: calc(100% - 20px);
-    margin-top: 20px;
-    border-radius: 14px 14px 0 0;
+  .wk__grid .pc__shot--phone {
+    width: auto;
+    height: calc(100% - 32px);
+    max-width: none;
+    margin: 0;
+    border-radius: 16px;
   }
-  .wk__grid .pc-win__bar {
-    height: 28px;
-    padding: 0 12px;
-    gap: 8px;
-    font-size: 9px;
-  }
-  .wk__grid .pc-win__dots { gap: 5px; }
-  .wk__grid .pc-win__dots i { width: 6px; height: 6px; }
-  .wk__grid .pc-win__view { height: calc(100% - 28px); }
-  .wk__grid .pc-win__view img { object-position: center 36%; }
-  .wk__grid .pc-win--silicon .pc-win__view img { object-position: center 26%; }
-
-  /* 课表小岛装饰：手机与轨道按比例放大（约 1.55 倍） */
-  .wk__grid .pc-island__glyph { font-size: 164px; left: 5%; }
-  .wk__grid .pc-island__orbit { width: 392px; height: 130px; margin: -65px 0 0 -196px; }
-  .wk__grid .pc-island__tile--a { width: 38px; height: 38px; }
-  .wk__grid .pc-island__tile--b { width: 32px; height: 32px; }
-  .wk__grid .pc-phone {
-    width: 130px;
-    height: 230px;
-    margin-left: -65px;
-    top: 18px;
-    padding: 17px 9px 14px;
-    border-width: 2px;
-    border-radius: 27px;
-    box-shadow:
-      0 22px 40px -14px rgba(var(--c-black), 0.86),
-      0 0 44px -8px rgba(var(--c-blue), 0.62),
-      inset 0 1px 0 rgba(var(--c-white), 0.16);
-  }
-  .wk__grid .pc-phone__speaker { top: 6px; width: 24px; height: 4px; margin-left: -12px; border-radius: 3px; }
-  .wk__grid .pc-phone__home { bottom: 4px; width: 28px; height: 3.5px; margin-left: -14px; border-radius: 3px; }
-  .wk__grid .pc-phone__grid { gap: 4px; }
-  .wk__grid .pc-cell { border-radius: 5px; }
-  .wk__grid .pc__fig { left: 18px; bottom: 11px; font-size: 9.5px; }
 
   /* 正文：恢复正常阅读尺寸 */
   .wk__grid .pc__body { padding: 22px 26px 24px; }
