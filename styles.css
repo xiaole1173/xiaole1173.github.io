@@ -5398,3 +5398,31 @@ html.js .hero__line--glow .char {
   letter-spacing: 0;
 }
 .wk__grid .pc .btn__version { font-size: 10.5px; }
+
+/* ---- 16.1 字号收一档（2026-12-25 深夜：影反馈首屏字太大膈应；区块标题要清楚可见）----
+   统一到舒适的标题层级：首屏 ~60px，页脚 ~50px，作品 ~48px，原则宣言 ~44px，
+   关于栏标题 40px；不再有 100–150px 的巨型字，也不再有 9–10px 的装饰小字。 */
+.hero__title {
+  margin-top: 16px;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.principle {
+  font-size: clamp(1.8rem, 2.9vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.site-footer__title {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+}
+.wk__title .wk__title-main {
+  font-size: clamp(2.25rem, 3.2vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.wk__title .wk__title-tag {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+}
