@@ -9,8 +9,8 @@
 - 文件构成：
   - `index.html` — 语义化页面结构 + 内联 SVG 图标
   - `styles.css` — 设计 token、全部版式与动效（`@media prefers-reduced-motion` 有完整降级）
-  - `app.js` — Hero 雨丝 Canvas、滚动 reveal、导航滚动态、进度条、Spotlight / 倾斜 / 磁吸
-  - `assets/` — `bg.jpg`（作者自备壁纸，1920×1080）、`shadow-launcher.webp`、`silicon-civilization.webp`、`fonts/`（Space Grotesk、JetBrains Mono 及 OFL 许可）、`grain.png`、`favicon.svg`
+  - `app.js` — Hero 雨丝 Canvas、滚动 reveal、导航滚动态、进度条、卡片轻倾斜 / CTA 磁吸
+  - `assets/` — `avatar.png`（影的 GitHub 头像，导航品牌标 / 页脚 CTA / favicon）、`bg.jpg`（作者自备壁纸，1920×1080）、`shadow-launcher.webp`、`silicon-civilization.webp`、`fonts/`（Space Grotesk、JetBrains Mono 及 OFL 许可）、`grain.png`
   - `preview.jpg` — 首屏预览图（1440×900）
   - `DESIGN.md` — 9 节设计规范（色板、字阶、组件、动效、响应式）
 
@@ -27,11 +27,12 @@
 
 ## 视觉与动效
 
-- 黑蓝色调：玄黑蓝底（`#02050c`）+ 电光蓝 `#3a80ff` / 冰蓝 `#86c6ff` / 冷白 `#f0f7ff`，全部颜色走 `:root` CSS 变量；无金、橙、粉紫。
-- 首屏：`bg.jpg` 多层冷调调色 + 暗角 + 噪点 + 扫描线 + 蓝色呼吸光晕 + 轻量 Canvas 蓝色雨丝；巨型中文标题逐字入场、关键字渐变流光；悬浮玻璃胶囊导航滚动收缩；顶部滚动进度条。
-- 其余：关键词跑马灯；About 巨型「工作原则」；**紧凑三列作品区**（2026-12-25 按反馈压缩：旧版 7/5 + 9/3 大 Bento 弃用，三个项目等宽并排，视觉带 168px + 精简文案；桌面 ≥1250px 一屏看全，1440×900 实测整区 747px、1852×871 实测 750px，矮屏桌面自动收紧到 ~565px；<1250px 单列堆叠）；卡片跟随鼠标的 Spotlight、轻微 3D 倾斜、边框发光；CTA 磁吸与斜向扫光；滚动 reveal（IntersectionObserver）。
+- 哑光黑蓝色调（2026-12-25 晚去荧光）：玄黑蓝底（`#02050c`）+ 哑光皇家蓝 `#4a74c4` / 钢蓝 `#9db5da` / 冷白 `#f2f6fb`，全部颜色走 `:root` CSS 变量；无金、橙、粉紫，**无大面积光晕、标题流光、按钮扫光、卡片 Spotlight 光斑或蓝色外发光**。
+- 首屏：`bg.jpg` 冷调降饱和压暗 + 暗角 + 轻噪点 + 轻量 Canvas 雨丝；巨型中文标题逐字入场，前两行冷白、第二行哑光冰蓝平涂（无渐变流光、无发光方块，句末改为普通句号）；实心哑光蓝主按钮 + 线框次按钮；悬浮玻璃胶囊导航滚动收缩（品牌标换成 GitHub 头像）；顶部滚动进度条。
+- 其余：关键词跑马灯（去发光描边）；About 巨型「工作原则」（白 + 哑光冰蓝平涂）；**紧凑三列作品区**（2026-12-25 按反馈压缩：旧版 7/5 + 9/3 大 Bento 弃用，三个项目等宽并排，视觉带 168px + 精简文案；桌面 ≥1250px 一屏看全，1440×900 实测整区 747px、1852×871 实测 750px，矮屏桌面自动收紧到 ~565px；<1250px 单列堆叠）；卡片只保留轻微 3D 倾斜 / 上浮与边框提亮（无光斑、无蓝光）；CTA 轻度磁吸；滚动 reveal（IntersectionObserver）。
+- 图标去歧义：去掉「信号弧」品牌标、跳动的信号条、发光方块与旧信号 favicon，导航与页脚 CTA 统一使用 GitHub 头像；保留的 GitHub / 下载 / 右上箭头 / 向下箭头都是通用明确图标，其余无装饰性图标。
 - 作品区三个项目卡保留全部关键事实：课表小岛（个人项目 · 源码 + APK v0.3.6 下载）、Shadow Launcher（团队项目 · `ShadowLauncher-Dev-Team`，角色「项目负责人兼主开发」，源码 + v1.0.1 下载 + 官网）、Silicon Civilization（团队项目 · `vibe coding五里香`，贡献「组长 · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理」，源码）；顶部「全部源码」指向 GitHub 主页。
-- 性能与降级：无 WebGL / 无重库；无移动元素的 `filter: blur()`；唯一 `backdrop-filter` 是导航（14px）；指针/滚动写操作走 rAF；Canvas 离屏即停并清空；`prefers-reduced-motion: reduce` 下全部动画与过渡关闭且内容直接可见；无 JS 时内容同样可读。
+- 性能与降级：无 WebGL / 无重库；无移动元素的 `filter: blur()`；唯一 `backdrop-filter` 是导航（10px）；指针/滚动写操作走 rAF；Canvas 离屏即停并清空；`prefers-reduced-motion: reduce` 下全部动画与过渡关闭且内容直接可见；无 JS 时内容同样可读。
 
 ## 发布方式
 

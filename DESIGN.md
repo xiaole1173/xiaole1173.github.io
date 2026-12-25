@@ -1,7 +1,9 @@
 # DESIGN.md — MIDNIGHT SIGNAL / 午夜信号
 
 > xiaole1173 个人主页的视觉规范。实现见 `index.html` · `styles.css` · `app.js`。
-> 一句话：把个人主页做成一封在雨夜城市里持续发射的蓝调信号——人物在霓虹中，文字与作品在左侧深蓝暗部被逐字点亮。
+> 一句话：雨夜蓝调里的哑光黑蓝作品集——人物与文字都在低照度暗部，靠字阶、留白与材质区分层次，不靠荧光。
+>
+> **最终生效版本：2026-12-25 晚「去荧光 / 哑光黑蓝」修订（§14）。** 影反馈不喜欢网页荧光效果，并希望用他的 GitHub 头像替代意味不明的信号图标。§1–§13 记录设计演进与仍有效的布局/结构；凡涉及大面积光晕、标题流光、按钮扫光/发光、卡片 Spotlight、蓝色外发光的旧描述，均以 §14 为准（相关旧规则已被 §14 覆盖）。作品区紧凑三列布局（§13 / §5 / §9）保持有效。
 
 ---
 
@@ -9,9 +11,9 @@
 
 - **气质关键词**：雨夜、电影海报、冷蓝信号、克制的技术编辑感。
 - **氛围锚点**：`assets/bg.jpg`（雨夜霓虹城市 + 黑发少年，也是 Shadow Launcher 启动页同款壁纸）。首屏是一张被精心调色的电影海报，不是「深色底 + 字 + 卡片」。
-- **母题**：广播信号。品牌标（点 + 三段扩散弧）、等宽索引标签、扫描线、同心信号环只在细节出现，不抢内容。
+- **母题（已收敛）**：广播信号母题已退场——导航品牌标与页脚 CTA 换成影的 GitHub 头像（`assets/avatar.png`），跳动信号条、发光方块句读与扫描线全部移除；只保留等宽索引标签等克制的技术编辑元素。
 - **构图节奏**：`100svh 电影 Hero → 关键词跑马灯 → 编辑式对开 About → 紧凑三列作品区（桌面一屏看全）→ 大字号收尾 Footer`。
-- **明暗比例**：约 95% 玄黑到深蓝的暗部，5% 电光蓝 / 冰蓝高光；真实产品截图与壁纸保留原始语义色，只做冷调压色与统一深蓝窗框，不篡改产品真实观感。
+- **明暗比例**：约 95% 玄黑到深蓝的暗部，5% 哑光皇家蓝 / 钢蓝强调；真实产品截图与壁纸保留原始语义色，只做冷调降饱和与统一深蓝窗框，不篡改产品真实观感。
 
 ## 2. Color Palette & Roles
 
@@ -209,3 +211,49 @@
 - **触控**：`(hover:hover) and (pointer:fine)` 才启用 Spotlight / 倾斜 / 磁吸；触摸设备保留滚动 reveal 与静态质感。
 - **实测**：1440×900 / 1852×871 / 1920×1080 / 1366×768 / 1280×800 / 1024×768 / 768×1024 / 390×844 / 360×740 均 `scrollWidth == innerWidth`，无横向溢出；控制台 0 error / 0 warning；外部请求 0。作品区 `#work` 从顶部对齐（含 96px 导航偏移）后：1440×900 底边 842 ≤ 900、1852×871 底边 846 ≤ 871、1920×1080 底边 846 ≤ 1080、1366×768 底边 663 ≤ 768、1280×800 底边 660 ≤ 800，全部一屏完整可见。
 - **reduced-motion**：`@media (prefers-reduced-motion: reduce)` 下 `animation: none`、`transition: none`、`scroll-behavior: auto`，Canvas 不绘制，卡片 transform 无，内容全部直接可见。
+
+---
+
+## 14. Matte Refinement — 去荧光 / GitHub 头像（2026-12-25 晚，最终生效）
+
+影看本地预览后反馈：① 不喜欢网页荧光效果，要求去掉大荧光；② 不理解信号弧等图标，要求直接用他的 GitHub 头像。实现为 `styles.css` 末尾的 §14 覆盖层（在 §13 之后生效）。
+
+### 14.1 最终色板（哑光黑蓝）
+
+| Token | 最终值 | 说明 |
+|---|---|---|
+| `--ink-950` | `#02050c` | 页面底色（不变） |
+| `--ink-900` | `#03070f` | 次级暗底（不变） |
+| `--blue-500` | `#4a74c4` | 哑光皇家蓝（原电光蓝 `#3a80ff` 弃用） |
+| `--blue-400` | `#6889c4` | 进度条 / 跑马灯菱形 / 次级强调 |
+| `--blue-300` | `#9db5da` | 钢蓝：小标签、强调词、次级标题平涂 |
+| `--blue-200` | `#c0d2ec` | 焦点轮廓、Hero 第二行平涂字色 |
+| `--blue-600` | `#3a63b8` | 实心主按钮底色（白字对比 5.39:1） |
+| `--ice-100` | `#e2ebf8` | 玻璃按钮 / 浅标签文字 |
+| `--white-50` | `#f2f6fb` | 最强冷白标题 |
+| `--text-strong / 1 / 2 / 3` | `#f2f6fb` / `#d6e0ee` / `#a8b8ce` / `#7f92ab` | 正文四级；对深底均 ≥ 6:1 |
+| RGB `--c-blue / --c-ice / --c-white` | `74,116,196` / `162,184,218` / `242,246,251` | 半透明层用 |
+| `--glass / --glass-deep` | `rgba(5,10,20,.86)` / `rgba(4,8,16,.94)` | 导航玻璃（blur 10px，去 saturate 与光晕） |
+| `--line / soft / strong / bright` | `rgba(180,198,226,.11 / .065 / .22 / .36)` | 中性偏蓝发丝线 |
+| `--shadow-card` | `0 24px 48px -34px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.04)` | 卡片只留黑色景深 + 极淡内高光 |
+| `--shadow-card-hover` | `0 28px 52px -34px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07)` | 悬停只加深黑色景深，无蓝色泛光 |
+
+### 14.2 已移除的荧光 / 发光效果（覆盖规则）
+
+- **Hero**：`.hero__aura`（大蓝光晕 + 8s 呼吸）`display: none`；`.hero__scan`（扫描线）移除；`.hero__grain` 降到 `opacity: .12`；壁纸滤镜降到 `brightness(.8) contrast(1.06) saturate(.58)`，压暗 scrim 加重；标题 `text-shadow: none`。
+- **标题流光**：`.hero__line--glow .char` 去掉渐变、`background-clip: text` 与 `title-flow` 无限动画；第二行改为哑光钢蓝平涂 `--blue-200`，仍保留逐字 `char-rise` 入场；句末发光方块 `.hero__pip` 从 HTML 删除，换成普通的「。」字。
+- **About / 标题强调**：`.text-grad` 去渐变去裁剪，改为平涂 `--blue-300`；`.principle__accent--code` 去 `text-shadow`；`.principle__accent--model` 由流动渐变改为平涂 `--blue-200`；`about__ambient` 透明度降到 `.4`。
+- **按钮**：`.btn::before` 斜向扫光 `display: none`；`.btn--ice` 从冰蓝渐变+蓝色外发光改为实心哑光蓝 `#3a63b8` + 冷白字 + 无阴影，hover `#416cc2`（仍无发光）；`.btn--glass` 改中性浅玻璃、无蓝色阴影。
+- **导航 / 进度条**：滚动进度条改平涂 `--blue-400`、去发光；导航 hover 去蓝色 `box-shadow`；导航背景去 `saturate(135%)`。
+- **跑马灯**：去掉发光描边（改为 `--text-3` 平涂）与菱形 `box-shadow`。
+- **卡片**：`.pc__spot` 跟随光斑 `display: none`（数据-vars 仍由 JS 写但不可见）；`.pc` hover/focus 只保留上浮 -4px、轻倾斜、边框 `--line-bright`、黑色景深；窗框 `.pc-win` hover 去掉蓝色泛光；`.pc-phone` 去掉蓝色光晕；`.pc__visual--*` 的背景从径向蓝光改为纯深蓝渐变；`.pc__note` 改中性半透明底。
+- **Footer**：`.site-footer::before` 去掉 21% 蓝色径向泛光，只留深色渐变；`.github-cta` 去渐变与 hover 蓝光，改中性描边浅底。
+- **保留的动效**：Hero 逐字入场 / 壁纸极慢推近 / 轻雨丝；跑马灯无缝滚动；导航滚动收缩 + 进度条；小节标题与卡片滚动 reveal；卡片轻倾斜 / 上浮 / 窗框截图微放大；CTA 磁吸（±5px）与箭头微移；课表小岛手机 7s 轻漂移。全部仍受 `prefers-reduced-motion` 管控（reduced 下 `animation: none !important`、`transition: none !important`）。
+
+### 14.3 图标去歧义（GitHub 头像）
+
+- **导航品牌标**：原「信号弧」`<svg class="brand__mark">` 删除，替换为 `<img class="brand__avatar" src="assets/avatar.png" width="26" height="26">`，`border-radius: 8px`；头像取自 GitHub 账号 `xiaole1173`（`avatars.githubusercontent.com/u/204368522`），218×218，已把透明背景压平成白底，避免在深色导航上黑方块不可见。
+- **页脚 GitHub CTA**：原 octocat 图标换成同一头像 `32×32`（`.github-cta__avatar`，圆角 8px）；文字仍是 `FIND ME ON GITHUB / github.com/xiaole1173`，语义明确。
+- **Favicon**：`<link rel="icon" href="assets/avatar.png" type="image/png">`；旧 `assets/favicon.svg`（信号弧）已删除。
+- **Hero 小标签**：去掉开头的四根跳动信号条 `.signal-bars`；顶部状态行保留极小的静态圆点 +「持续开发中 — Shadow Launcher」，去掉蓝色发光与扩散圈动画。
+- 其余图标均为通用含义：GitHub octocat（查看源码）、向下箭头（下载）、右上箭头（外链）、向下箭头/鼠标（向下滚动）、对勾（特性列表）；无自创意味不明图标、无 emoji。

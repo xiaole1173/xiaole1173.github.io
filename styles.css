@@ -4816,3 +4816,339 @@ svg.icon[fill="currentColor"] {
     font-size: 13px;
   }
 }
+
+/* ==========================================================================
+   14. Matte refinement — 去荧光 / 哑光黑蓝（2026-12-25 晚 影反馈）
+   · 影不喜欢「网页荧光效果」：去掉大面积光晕、标题流光、按钮扫光/发光、
+     卡片 Spotlight 光斑与蓝色外发光；改为哑光黑蓝、平涂强调色、发丝线。
+   · 品牌与页脚 CTA 的「信号弧」图标换成影的 GitHub 头像（assets/avatar.png）。
+   · 保留入场、滚动 reveal、跑马灯、轻倾斜/上浮、雨丝等有节制的动效。
+   ========================================================================== */
+:root {
+  /* Muted matte palette: ink stays, accent shifts from neon electric blue to muted royal/steel blue */
+  --c-blue: 74, 116, 196;
+  --c-blue-deep: 44, 74, 134;
+  --c-ice: 162, 184, 218;
+  --c-white: 242, 246, 251;
+
+  --blue-800: #1f3661;
+  --blue-700: #2c4a86;
+  --blue-600: #3a63b8;
+  --blue-500: #4a74c4;
+  --blue-400: #6889c4;
+  --blue-300: #9db5da;
+  --blue-200: #c0d2ec;
+  --ice-100: #e2ebf8;
+  --white-50: #f2f6fb;
+
+  --text-strong: #f2f6fb;
+  --text-1: #d6e0ee;
+  --text-2: #a8b8ce;
+  --text-3: #7f92ab;
+
+  --glass: rgba(5, 10, 20, 0.86);
+  --glass-deep: rgba(4, 8, 16, 0.94);
+
+  --line: rgba(180, 198, 226, 0.11);
+  --line-soft: rgba(180, 198, 226, 0.065);
+  --line-strong: rgba(180, 198, 226, 0.22);
+  --line-bright: rgba(180, 198, 226, 0.36);
+
+  --shadow-card: 0 24px 48px -34px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 28px 52px -34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-nav: 0 14px 32px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ------------------------------ Chrome ---------------------------------- */
+.scroll-progress {
+  background: rgba(180, 198, 226, 0.06);
+}
+
+.scroll-progress span {
+  background: var(--blue-400);
+  box-shadow: none;
+}
+
+.nav {
+  background: var(--glass);
+  border-color: rgba(180, 198, 226, 0.12);
+  box-shadow: var(--shadow-nav);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-header.is-scrolled .nav {
+  background: var(--glass-deep);
+  border-color: rgba(180, 198, 226, 0.18);
+  box-shadow: var(--shadow-nav);
+}
+
+.brand__avatar {
+  display: block;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  object-fit: cover;
+  transition: border-color 0.3s ease;
+}
+
+.brand:hover .brand__avatar {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.nav__link--github {
+  border-color: rgba(180, 198, 226, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav__link--github:hover {
+  border-color: rgba(180, 198, 226, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+/* ------------------------------ Buttons --------------------------------- */
+.btn {
+  --btn-sheen: transparent;
+}
+
+.btn::before {
+  display: none !important;
+}
+
+.btn--ice {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #3a63b8;
+  color: #f4f8ff;
+  box-shadow: none;
+}
+
+.btn--ice:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #416cc2;
+  box-shadow: none;
+}
+
+.btn--glass {
+  border-color: rgba(180, 198, 226, 0.20);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ice-100);
+  box-shadow: none;
+}
+
+.btn--glass:hover {
+  border-color: rgba(180, 198, 226, 0.34);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: none;
+}
+
+/* ------------------------------ Hero ------------------------------------ */
+.hero__aura,
+.hero__scan {
+  display: none !important;
+}
+
+.hero__grain {
+  opacity: 0.12;
+}
+
+.hero__image {
+  filter: brightness(0.8) contrast(1.06) saturate(0.58);
+}
+
+.hero__grade {
+  background:
+    linear-gradient(180deg, rgba(2, 5, 12, 0.6) 0%, rgba(2, 5, 12, 0.2) 26%, rgba(2, 5, 12, 0.5) 78%, var(--ink-950) 100%),
+    linear-gradient(90deg, var(--ink-950) 0%, rgba(2, 5, 12, 0.96) 14%, rgba(3, 7, 15, 0.86) 32%, rgba(3, 7, 15, 0.58) 48%, rgba(3, 7, 15, 0.16) 68%, rgba(3, 7, 15, 0.22) 100%);
+}
+
+.hero__kicker,
+.hero__lede,
+.hero__title {
+  text-shadow: none;
+}
+
+.hero__line--glow .char {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--blue-200);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+html.js .hero__line--glow .char {
+  animation: char-rise 0.95s var(--ease-out) both;
+  animation-delay: calc(260ms + var(--i) * 44ms);
+}
+
+.hero__status .status-dot {
+  background: var(--blue-300);
+  box-shadow: none;
+}
+
+.status-dot::after {
+  display: none !important;
+}
+
+/* ------------------------------ Marquee --------------------------------- */
+.signal-band {
+  background: linear-gradient(180deg, var(--ink-900), var(--ink-950));
+}
+
+.marquee__item {
+  color: var(--text-1);
+}
+
+.marquee__item--outline {
+  color: var(--text-3);
+  -webkit-text-stroke: 0;
+}
+
+.marquee__sep {
+  width: 5px;
+  height: 5px;
+  background: var(--blue-400);
+  box-shadow: none;
+}
+
+/* ------------------------------ About ----------------------------------- */
+.about__ambient {
+  opacity: 0.4;
+}
+
+.principle__accent--code {
+  color: var(--white-50);
+  text-shadow: none;
+}
+
+.principle__accent--model {
+  background: none;
+  color: var(--blue-200);
+  -webkit-text-fill-color: currentColor;
+}
+
+.principle__pair::before {
+  color: var(--text-3);
+}
+
+.text-grad {
+  background: none;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--blue-300);
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ------------------------------ Work ------------------------------------ */
+.wk__ambient {
+  background: linear-gradient(180deg, var(--ink-900) 0%, var(--ink-950) 20%, var(--ink-950) 100%);
+}
+
+.wk__all {
+  border-color: rgba(180, 198, 226, 0.22);
+  background: transparent;
+  color: var(--ice-100);
+}
+
+.pc {
+  box-shadow: var(--shadow-card);
+}
+
+.pc:focus-within {
+  border-color: var(--line-bright);
+  box-shadow: var(--shadow-card);
+}
+
+.pc__spot {
+  display: none !important;
+}
+
+.pc__visual--island,
+.pc__visual--shadow {
+  background: linear-gradient(180deg, var(--card-island-top) 0%, var(--card-island-end) 100%);
+}
+
+.pc__visual--silicon {
+  background: linear-gradient(180deg, var(--card-silicon-top) 0%, var(--card-bottom) 100%);
+}
+
+.pc-phone {
+  border-color: rgba(180, 198, 226, 0.36);
+  box-shadow:
+    0 14px 24px -14px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pc-win {
+  border-color: rgba(180, 198, 226, 0.20);
+  box-shadow:
+    0 10px 24px -14px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pc-win__dots i {
+  background: var(--blue-300);
+}
+
+.pc__badge--team {
+  border-color: rgba(180, 198, 226, 0.26);
+  background: rgba(74, 116, 196, 0.16);
+  color: var(--ice-100);
+}
+
+.pc__note {
+  border-color: rgba(180, 198, 226, 0.10);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pc:hover {
+    border-color: var(--line-bright);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .wk__all:hover {
+    border-color: rgba(180, 198, 226, 0.34);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .pc:hover .pc-win {
+    border-color: rgba(180, 198, 226, 0.32);
+    box-shadow:
+      0 14px 28px -14px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ------------------------------ Footer ---------------------------------- */
+.site-footer::before {
+  background: linear-gradient(180deg, var(--ink-950) 0%, var(--ink-900) 100%);
+}
+
+.github-cta {
+  border-color: rgba(180, 198, 226, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 18px 36px -30px rgba(0, 0, 0, 0.8);
+}
+
+.github-cta:hover {
+  border-color: rgba(180, 198, 226, 0.28);
+  box-shadow: 0 22px 40px -30px rgba(0, 0, 0, 0.85);
+}
+
+.github-cta__icon {
+  border-color: rgba(180, 198, 226, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.github-cta__avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+}
