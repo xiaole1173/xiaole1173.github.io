@@ -1,18 +1,36 @@
 # xiaole1173 · 个人主页
 
-用纯静态 HTML / CSS 手写的单页个人主页，通过 GitHub Pages 发布。
+> MIDNIGHT SIGNAL / 午夜信号 —— 手写纯静态 HTML / CSS / 原生 JS 的单页作品集，通过 GitHub Pages 发布。
 
 - 线上地址：<https://xiaole1173.github.io/>
-- 本地预览：直接双击 `index.html` 打开即可，不需要服务器，也不需要安装任何东西
-- 文件构成：`index.html`（页面 + 一小段滚动联动脚本）、`styles.css`（样式）、`bg.jpg`（背景，作者自备壁纸，已裁成 1920×1080）、`favicon.svg`（站点图标，X 字标）、`preview.jpg`（截图预览）
+- 视觉规范：[DESIGN.md](DESIGN.md)
+- 本地预览：在仓库根目录运行 `python -m http.server 8000`，打开 <http://localhost:8000/>。
+  （不要直接双击 `file://` 打开：Chromium 会因 CORS 拦截本地 woff2 字体，HTTP 下零报错。）
+- 文件构成：
+  - `index.html` — 语义化页面结构 + 内联 SVG 图标
+  - `styles.css` — 设计 token、全部版式与动效（`@media prefers-reduced-motion` 有完整降级）
+  - `app.js` — Hero 雨丝 Canvas、滚动 reveal、导航滚动态、进度条、Spotlight / 倾斜 / 磁吸
+  - `assets/` — `bg.jpg`（作者自备壁纸，1920×1080）、`shadow-launcher.webp`、`silicon-civilization.webp`、`fonts/`（Space Grotesk、JetBrains Mono 及 OFL 许可）、`grain.png`、`favicon.svg`
+  - `preview.jpg` — 首屏预览图（1440×900）
+  - `DESIGN.md` — 9 节设计规范（色板、字阶、组件、动效、响应式）
 
 ## 内容约定
 
-- 只以昵称 **xiaole1173** 署名：页面里不出现真名、学号、联系方式、私有作业或私有仓库内容。
-- 三张项目卡片只链到 GitHub 上的公开仓库（`gbu-kebiao-island`、`shadow-launcher`、`silicon-civilization`），内容取自各仓库 README，最后同步于 2026-10-24。
-- 不加载任何第三方脚本、字体或统计代码，断网也能完整显示；图标全部是内联 SVG，不使用 emoji。
-- 深色单页设计：已适配窄屏（手机单列）、键盘焦点样式与 `prefers-reduced-motion`；背景图只铺在主视觉区并渐隐到页面底色，左侧叠一层压暗保证正文对比度。
-- 背景动效：页面在顶部时背景完全清晰；向下滚动时交叉淡入到模糊版本，随后整体淡出。实现上只切换两层的 opacity 与位移，不逐帧重算模糊半径（滚动更稳），并在 `prefers-reduced-motion` 下自动关闭。
+- 只以昵称 **xiaole1173** 署名：页面里不出现真名、学号、邮箱、联系方式、本机路径、真实课表或私有仓库内容。
+- 作品区为「**一个个人项目，两个团队项目**」，最后同步于 2026-12-25：
+  - **课表小岛**（个人项目 · GBU 专用 · Android）：<https://github.com/xiaole1173/gbu-kebiao-island>，APK 下载指向 Release `v9`（v0.3.6）。
+  - **Shadow Launcher**（团队项目 · 开源团队 `ShadowLauncher-Dev-Team`）：我的角色是「项目负责人兼主开发」。源码指向当前活跃主仓库 `Shadow-Launcher-UI-Next`，下载指向 Release `v1.0.1`，另有官网 <https://shadowlauncher.cn>。不再把已归档的旧仓库当主链接。
+  - **Silicon Civilization / 硅基文明**（团队项目 · `vibe coding五里香` · GBU GEC019F 课程项目）：共享仓库 <https://github.com/xiaole1173/silicon-civilization>；页面标明我的贡献：组长 · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理（口径与团队宣传册/研究报告一致）。
+- 三者都不是网页应用，**暂不提供在线演示页**，页面也不放假的 demo 按钮：课表小岛与 Shadow Launcher 给源码 + 发行版下载，Silicon Civilization 给源码并注明需本地部署。
+- 零第三方请求：不加载任何外部脚本、字体 CDN、图片、统计或埋点；拉丁字体自托管（Space Grotesk、JetBrains Mono，均为 SIL OFL 1.1，许可文本在 `assets/fonts/`），中文使用系统 Noto Sans SC / PingFang SC / 微软雅黑回退栈。图标全部是内联 SVG，不使用 emoji。
+- 截图均为对应项目真实界面：Shadow Launcher 取自活跃主仓库 README 的 `screenshots/ui-next.png`；Silicon Civilization 取自团队报告配图的「研究回放台」深色界面。课表小岛没有放真实课表截图，卡片里是纯 CSS 画的抽象课程色块 + 手机外框，并明确是装饰图形，不伪造产品界面。
+
+## 视觉与动效
+
+- 黑蓝色调：玄黑蓝底（`#02050c`）+ 电光蓝 `#3a80ff` / 冰蓝 `#86c6ff` / 冷白 `#f0f7ff`，全部颜色走 `:root` CSS 变量；无金、橙、粉紫。
+- 首屏：`bg.jpg` 多层冷调调色 + 暗角 + 噪点 + 扫描线 + 蓝色呼吸光晕 + 轻量 Canvas 蓝色雨丝；巨型中文标题逐字入场、关键字渐变流光；悬浮玻璃胶囊导航滚动收缩；顶部滚动进度条。
+- 其余：关键词跑马灯；About 巨型「工作原则」；非对称 Bento 作品卡（7/5 + 9/3）；卡片跟随鼠标的 Spotlight、轻微 3D 倾斜、边框发光；CTA 磁吸与斜向扫光；滚动 reveal（IntersectionObserver）。
+- 性能与降级：无 WebGL / 无重库；无移动元素的 `filter: blur()`；唯一 `backdrop-filter` 是导航（14px）；指针/滚动写操作走 rAF；Canvas 离屏即停并清空；`prefers-reduced-motion: reduce` 下全部动画与过渡关闭且内容直接可见；无 JS 时内容同样可读。
 
 ## 发布方式
 
