@@ -113,7 +113,7 @@
 
 - 2026-12-25 晚按影反馈压缩：旧版 1065px 高的大卡与 7/5 + 9/3 Bento 已弃用；`styles.css` §13 用新类名前缀 `.wk-* / .pc*` 重写，旧 §08 样式保留为历史但 HTML 不再引用。
 - 外壳：深蓝渐变底、`border-radius: 22px`、`1px solid var(--line)`、内高光与默认阴影 `--shadow-card`。
-- 结构：顶部视觉带 `height: 168px`（矮屏 `124px`）→ 内容区 `padding: 17px 20px 18px`：meta + 状态徽章 → 标题 H3 → 描述（14px / 1.72，默认 3 行；矮屏 12.8px / 1.6）→ 技术栈 chips（`.pc .tech-list`，10.5px，4px×8px）→ 归属/贡献信息条 `.pc__note`（11.5px，蓝色浅底圆角 9px）→ 底部操作 `.pc__footer`（`margin-top: auto`，按钮 `min-height: 44px`）。
+- 结构：顶部视觉带 `height: 144px`（矮屏 `124px`）→ 内容区 `padding: 17px 20px 18px`：meta + 状态徽章 → 标题 H3 → 描述（14px / 1.72，默认 3 行；矮屏 12.8px / 1.6）→ 技术栈 chips（`.pc .tech-list`，10.5px，4px×8px）→ 归属/贡献信息条 `.pc__note`（11.5px，蓝色浅底圆角 9px）→ 底部操作 `.pc__footer`（`margin-top: auto`，按钮 `min-height: 44px`）。
 - 徽章 `.pc__badge`：个人项目为冰蓝浅底描边；`.pc__badge--team` 为电光蓝底描边，标「团队项目」。
 - hover（仅 `hover:hover + pointer:fine` 且非 reduced-motion）：卡片上浮 `-4px` + 轻微 3D 倾斜（`--rx/--ry`，JS rAF 写）；`.pc__spot` 跟随指针的径向蓝光斑（`--mx/--my`，`mix-blend-mode: screen`）；边框 `--line-bright`、外发光 `--shadow-card-hover`；窗框上浮 `-2px`、截图 `scale(1.035)`。
 - 指针离开：清除 `--mx/--my/--rx/--ry` 与 `.is-live`；触摸设备不绑定这些监听。focus-within：同样显示边框光晕与 Spotlight，键盘用户有可见反馈。
@@ -142,7 +142,8 @@
 - **About**：左右对开，中轴 1px 发丝线（`rgba(...)`），左栏人设 + 技术栈，右栏巨型原则宣言（01/02 边注 + 规则说明 + 坐标式边注）。
 - **Work（紧凑版，`#work` / `.wk`）**：目标「桌面一屏看全」。
   - 区块头 `.wk__head`：左侧行标 `02 SELECTED WORK / 作品` + 标题「做出来，跑起来。」（`clamp(2.5rem, 4vw, 3.55rem)`）；右侧导语 + 「全部源码」胶囊；底部 1px 发丝线；`padding-bottom: 14px`。
-  - 网格 `.wk__grid`：`≥1250px` 为三列等宽 `repeat(3, minmax(0, 1fr))`，`gap: 20px`，`margin-top: 20px`；`<1250px` 单列堆叠（`gap: 16px`）。
+  - 网格 `.wk__grid`：`≥1250px` 为三列等宽 `repeat(3, minmax(0, 1fr))`，`gap: 20px`，`margin-top: 16px`；`<1250px` 单列堆叠（`gap: 16px`）。
+  - 网格下方 `.wk__more`：一行「更多」补充链接（课表小岛、全部源码），12.5px、`margin-top: 10px`，命中区 ≥ 26px，不破坏一屏。
   - 区块纵向留白 `clamp(42px, 4.2vw, 60px)` / `clamp(34px, 3.6vw, 46px)`；整区高度目标 ≤ ~750px（1440×900 实测 747px；1852×871 实测 750px；`#work` 顶部对齐 `scroll-padding-top: 96px` 后整区完整落在视口内）。
   - 矮屏桌面（`≥1250px` 且 `max-height: 860px`，如 1366×768 / 1280×800）：留白 26px/22px、视觉带 124px、标题/描述/标签进一步收紧，整区实测约 564–567px。
 - **Footer**：整幅深蓝过渡，右下同心信号环 SVG 低透明度；左下巨型收尾句 + 右下 GitHub CTA；底栏三列。
