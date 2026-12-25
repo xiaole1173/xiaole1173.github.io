@@ -10,7 +10,7 @@
 - **气质关键词**：雨夜、电影海报、冷蓝信号、克制的技术编辑感。
 - **氛围锚点**：`assets/bg.jpg`（雨夜霓虹城市 + 黑发少年，也是 Shadow Launcher 启动页同款壁纸）。首屏是一张被精心调色的电影海报，不是「深色底 + 字 + 卡片」。
 - **母题**：广播信号。品牌标（点 + 三段扩散弧）、等宽索引标签、扫描线、同心信号环只在细节出现，不抢内容。
-- **构图节奏**：`100svh 电影 Hero → 关键词跑马灯 → 编辑式对开 About → 非对称 Bento 作品区 → 大字号收尾 Footer`。
+- **构图节奏**：`100svh 电影 Hero → 关键词跑马灯 → 编辑式对开 About → 紧凑三列作品区（桌面一屏看全）→ 大字号收尾 Footer`。
 - **明暗比例**：约 95% 玄黑到深蓝的暗部，5% 电光蓝 / 冰蓝高光；真实产品截图与壁纸保留原始语义色，只做冷调压色与统一深蓝窗框，不篡改产品真实观感。
 
 ## 2. Color Palette & Roles
@@ -78,7 +78,7 @@
 | Hero H1 | `clamp(5.2rem, 8.1vw, 7.65rem)`（1440 下约 117px） | 三行巨型中文，关键字逐字渐变流光，句末发光方块代替句号 |
 | Principle H2 | `clamp(2.9rem, 5.35vw, 5.2rem)` | 对开右栏的「工作原则」宣言 |
 | Section 大标题 | `clamp(3rem, 6.25vw, 5.8rem)` | 「做出来，跑起来。」 |
-| 卡片标题 H3 | `clamp(2.2rem, 3.2vw, 2.9rem)` 等 | 课表小岛 / Shadow Launcher / Silicon Civilization |
+| 卡片标题 H3（紧凑版） | `clamp(1.5rem, 1.72vw, 1.72rem)`（矮屏 `1.45rem`） | 课表小岛 / Shadow Launcher / Silicon Civilization |
 | 正文 | 16px（`1.6rem` 内文 18–20px） | 行高 1.8 |
 | 微标签 | 9.5–12px 等宽大写、`letter-spacing: .14em–.2em` | 仅装饰性索引，不承载必读信息 |
 
@@ -107,25 +107,27 @@
 
 12px 等宽/正文，`padding: 5px 12px`，圆角 `--pill`，边线 `--line`，底色 `rgba(var(--c-blue), .08)`，文字 `--ice-100/@ .82`；hover 边线 `--line-strong`、底色 `.14`、文字 `#fff`。
 
-### 4.4 项目卡 `.project` + `.project__spot`
+### 4.4 紧凑项目卡 `.pc` + `.pc__spot`（作品区 `#work`）
 
-- 深蓝渐变底、`border-radius: 28px`、`1px solid var(--line)`、`inset 0 1px 0 rgba(240,247,255,.055)` 内高光。
-- 默认阴影 `--shadow-card`；hover（仅 `hover:hover + pointer:fine` 且非 reduced-motion）：
-  - 上浮 `translateY(-5px)` + 轻微 3D 倾斜（`--rx/--ry` 约 ±1.65°–2.1°，JS rAF 写）；
-  - `.project__spot` 跟随指针的径向蓝光斑（`--mx/--my`，`mix-blend-mode: screen`）；
-  - 边框 `--line-bright`、外发光 `--shadow-card-hover`；卡片内截图 `scale(1.022)`。
-- 指针离开：清除 `--mx/--my/--rx/--ry` 与 `.is-live`；触摸设备不绑定这些监听。
-- focus-within：同样显示边框光晕与 Spotlight，键盘用户有可见反馈。
+- 2026-12-25 晚按影反馈压缩：旧版 1065px 高的大卡与 7/5 + 9/3 Bento 已弃用；`styles.css` §13 用新类名前缀 `.wk-* / .pc*` 重写，旧 §08 样式保留为历史但 HTML 不再引用。
+- 外壳：深蓝渐变底、`border-radius: 22px`、`1px solid var(--line)`、内高光与默认阴影 `--shadow-card`。
+- 结构：顶部视觉带 `height: 168px`（矮屏 `124px`）→ 内容区 `padding: 17px 20px 18px`：meta + 状态徽章 → 标题 H3 → 描述（14px / 1.72，默认 3 行；矮屏 12.8px / 1.6）→ 技术栈 chips（`.pc .tech-list`，10.5px，4px×8px）→ 归属/贡献信息条 `.pc__note`（11.5px，蓝色浅底圆角 9px）→ 底部操作 `.pc__footer`（`margin-top: auto`，按钮 `min-height: 44px`）。
+- 徽章 `.pc__badge`：个人项目为冰蓝浅底描边；`.pc__badge--team` 为电光蓝底描边，标「团队项目」。
+- hover（仅 `hover:hover + pointer:fine` 且非 reduced-motion）：卡片上浮 `-4px` + 轻微 3D 倾斜（`--rx/--ry`，JS rAF 写）；`.pc__spot` 跟随指针的径向蓝光斑（`--mx/--my`，`mix-blend-mode: screen`）；边框 `--line-bright`、外发光 `--shadow-card-hover`；窗框上浮 `-2px`、截图 `scale(1.035)`。
+- 指针离开：清除 `--mx/--my/--rx/--ry` 与 `.is-live`；触摸设备不绑定这些监听。focus-within：同样显示边框光晕与 Spotlight，键盘用户有可见反馈。
 
-### 4.5 展示窗 `.window` / `.silicon-frame`
+### 4.5 视觉带 `.pc__visual` / 窗框 `.pc-win`
 
-- 自绘深蓝桌面窗口：34px 顶栏（统一蓝色圆点 + `SHADOW LAUNCHER / DESKTOP / QML` 等宽标签）、外发光、内描边；内嵌真实 WebP 截图。
-- `.silicon-frame`：Silicon Civilization 研究回放台截图 + `SILICON CIVILIZATION / RESEARCH REPLAY` 顶栏与图注 `SCENARIO PLUGINS —— LOGS / REPLAY`。
-- 画面仅为真实产品截图与 CSS 手机抽象：课表小岛用纯 CSS 课程马赛克 + 手机外框 + 描边「岛」字 + 轨道 + 漂浮方块，**不含任何伪造界面或真实课表**。
+- 视觉带位于卡片顶部、与文字区用 `1px solid var(--line)` 分隔：
+  - **课表小岛**（`--island`）：纯 CSS 迷你手机 `80×142px`（5 列 7 行课程色块马赛克，全部取自 `--cell-*` 蓝色渐变 tokens）+ 描边「岛」字 + 椭圆轨道 + 两枚玻璃浮块；装饰 `aria-hidden`，**不含任何伪造界面或真实课表**。`FIG. 01 / KEBIAO ISLAND` 等宽小标签。
+  - **Shadow Launcher**：`.pc-win` 深蓝桌面窗框，24px 顶栏（三枚蓝点 + `SHADOW LAUNCHER / DESKTOP / QML`）+ 真实界面 WebP 截图，`object-fit: cover; object-position: center 32%`。
+  - **Silicon Civilization**：`.pc-win.pc-win--silicon`，顶栏 `SILICON CIVILIZATION / RESEARCH REPLAY` + 研究回放台真实深色截图，`object-position: center 26%`。
+- 窗框：宽 `min(80%, 322px)`、高 `calc(100% - 18px)`（矮屏 `min(76%, 280px)` / `calc(100% - 10px)`）、底部贴齐视觉带、`border-radius: 12px 12px 0 0`、外发光 `0 -8px 34px -12px rgba(var(--c-blue), .58)`。
 
 ### 4.6 其他
 
-- `.source-tile`：GitHub 源码入口小砖，与项目卡同材质；hover 上浮、箭头位移、轨道环缓转。
+- `.wk__all`：「全部源码 ↗」胶囊入口（`min-height: 44px`，等宽 11px，蓝色浅底描边，hover 提亮 + 箭头位移），替代旧版占一整块卡片的 GitHub 小砖。
+- `.pc__site`：Shadow Launcher「官网 ↗」文字链接（触控高度 44px）；`.pc__license`：Silicon Civilization 底部的 `MIT · 本地部署` 微标签。
 - `.skip-link`：默认屏外，focus 时左上出现冰蓝底胶囊；`main:focus-visible` 不显示描边。
 - `::selection`：电光蓝底 + 冷白字。
 - 滚动条：深蓝轨道与蓝灰滑块（`scrollbar-color`），保持暗色统一。
@@ -136,9 +138,11 @@
 - 间距基数 4px；常用 8 / 12 / 16 / 24 / 32 / 48 / 64。
 - **Hero**：满幅背景 + 左对齐文案；三行标题占左侧约 0–45%，人物固定在右侧；底部三栏状态行（滚动提示 / 当前状态 / 版本号）。
 - **About**：左右对开，中轴 1px 发丝线（`rgba(...)`），左栏人设 + 技术栈，右栏巨型原则宣言（01/02 边注 + 规则说明 + 坐标式边注）。
-- **Work**：12 栏非对称 Bento，`gap: 28px`：
-  - 第一行 `7 / 5`：课表小岛（大卡） + Shadow Launcher；
-  - 第二行 `9 / 3`：Silicon Civilization 横向卡 + GitHub 源码小砖。
+- **Work（紧凑版，`#work` / `.wk`）**：目标「桌面一屏看全」。
+  - 区块头 `.wk__head`：左侧行标 `02 SELECTED WORK / 作品` + 标题「做出来，跑起来。」（`clamp(2.5rem, 4vw, 3.55rem)`）；右侧导语 + 「全部源码」胶囊；底部 1px 发丝线；`padding-bottom: 14px`。
+  - 网格 `.wk__grid`：`≥1250px` 为三列等宽 `repeat(3, minmax(0, 1fr))`，`gap: 20px`，`margin-top: 20px`；`<1250px` 单列堆叠（`gap: 16px`）。
+  - 区块纵向留白 `clamp(42px, 4.2vw, 60px)` / `clamp(34px, 3.6vw, 46px)`；整区高度目标 ≤ ~750px（1440×900 实测 747px；1852×871 实测 750px；`#work` 顶部对齐 `scroll-padding-top: 96px` 后整区完整落在视口内）。
+  - 矮屏桌面（`≥1250px` 且 `max-height: 860px`，如 1366×768 / 1280×800）：留白 26px/22px、视觉带 124px、标题/描述/标签进一步收紧，整区实测约 564–567px。
 - **Footer**：整幅深蓝过渡，右下同心信号环 SVG 低透明度；左下巨型收尾句 + 右下 GitHub CTA；底栏三列。
 - 视觉重心铁律：每个区块先有可读的主标题与主内容，装饰永不遮挡文字。
 
@@ -151,7 +155,7 @@
 | `--shadow-nav` | `0 18px 44px -22px rgba(0,0,0,.7), inset 0 1px 0 rgba(240,247,255,.07)` | 导航胶囊 |
 | 按钮发光 | `0 14px 34px -14px rgba(58,126,255,.75)` → hover `.86` | 冰蓝主按钮 |
 
-环境层（不进层级堆叠）：`hero__aura` 径向蓝光呼吸、`hero__grain` 细噪点（overlay，`assets/grain.png`）、`hero__scan` 极细扫描线（mask 渐隐）、`about__ambient` 右上/左下径向蓝雾、`work__backdrop` 蓝色光晕。全部 `pointer-events: none`、`aria-hidden`。
+环境层（不进层级堆叠）：`hero__aura` 径向蓝光呼吸、`hero__grain` 细噪点（overlay，`assets/grain.png`）、`hero__scan` 极细扫描线（mask 渐隐）、`about__ambient` 右上/左下径向蓝雾、`wk__ambient` 顶部右侧蓝色光晕与底部左侧蓝雾。全部 `pointer-events: none`、`aria-hidden`。
 
 ## 7. Animation & Interaction
 
@@ -162,13 +166,13 @@
 | 文本 · Hero | 12 个汉字 + 信号方块逐字 `char-rise` 入场，每字 44ms stagger | CSS keyframes + `--i` | 直接全可见，无隐藏初态 |
 | 文本 · Hero | 关键字渐变蓝「电流」流动 | 每字 300% 背景渐变、不同相位 `background-position` 循环 | 静态渐变 |
 | 文本 · 章节 | `[data-reveal]` 标题 / 卡片 / 边注滚动入场（上移 + 淡入，`--reveal-delay` 错峰） | IntersectionObserver（threshold .08, rootMargin −6%） | JS 直接加 `.is-visible`；隐藏规则本身不匹配 |
-| 组件 | 卡片 Spotlight 跟随光斑 + 轻微 3D 倾斜 + 上浮 + 边框发光 | `pointerenter/move/leave` + rAF 写 CSS 变量；仅精细指针 | 不挂监听，transform 强制 none |
+| 组件 | 紧凑卡 `.pc` Spotlight 跟随光斑 + 轻微 3D 倾斜 + 上浮 -4px + 边框发光；窗框上浮 / 截图微放大 | `pointerenter/move/leave` + rAF 写 CSS 变量；仅精细指针 | 不挂监听，transform 强制 none；Spotlight 隐藏 |
 | 组件 | CTA 磁吸（±5px）+ 斜向扫光；箭头微移 | 指针位移映射 rAF + `::before` 过渡 | 不挂监听，光泽层隐藏 |
 | 背景 · Hero | Canvas 蓝色雨丝：DPR≤1.5、桌面最多 44 条、低 alpha、rAF | IntersectionObserver（threshold .02）+ `visibilitychange` 离屏即 `cancelAnimationFrame` 并清空 | `display:none`，JS 不启动 |
 | 背景 · Hero | 壁纸 20s 极慢推近、aura 8s 呼吸、信号条跳动 | CSS transform / opacity | `animation: none` |
 | 过渡带 | 关键词跑马灯：两组同内容 `translate3d(0 → −50%)` 34s linear 无缝循环 | CSS keyframes | `transform: none`，静态可读；另有 SR 完整领域文本 |
 | 导航 | 滚动态收缩 / 进度条 | 被动 scroll + rAF，写 class 与 `scaleX` | 状态仍反馈位置，无过渡动画 |
-| 装饰 | 小岛手机 `7px` 慢漂、轨道缓转、瓷砖漂浮 | CSS keyframes / hover 过渡 | 全部静态 |
+| 装饰 | 课表小岛迷你手机 `pc-drift` 上下 ±2.5px / 7s 呼吸漂移 | CSS keyframes（仅 `prefers-reduced-motion: no-preference`） | 全部静态 |
 
 **性能约束**：无 `filter: blur()` 移动元素；唯一 `backdrop-filter` 为导航（14px）；所有指针 / 滚动写操作走 rAF；监听 passive；图片标明 `width/height`，首屏 `fetchpriority="high"` + preload，下方截图 `loading="lazy" decoding="async"`。
 
@@ -198,10 +202,10 @@
 
 ## 9. Responsive Behavior
 
-- 断点（`styles.css` §11）：`1240px` / `1160px` / `1100px` / `980px` / `899px` / `767px` / `560px` / `400px` / `340px`；另有 `768–900px` 竖屏平板专属裁切。
+- 断点（`styles.css` §11 全局 + §13 作品区）：`1240px` / `1160px` / `1100px` / `980px` / `899px` / `767px` / `560px` / `400px` / `340px`；另有 `768–900px` 竖屏平板专属裁切。作品区专属：`max-width: 1249px` 改单列；`min-width: 1250px and max-height: 860px` 启用矮屏收紧规则。
 - **Hero 图像裁切**：桌面 `object-position` 默认右侧人物；768–900 竖屏 `43% 22%`；≤767 手机 `53% 22%`，保证三种画幅都看清脸部且文字不压脸；手机端文案与按钮纵向排布。
-- **Bento 折叠**：宽屏 7/5 + 9/3 → 中屏（≤1160 / 980 等）逐级收紧卡片内边距与字号 → ≤899 或 767 时单列堆叠，源码小砖跟随全文末尾；手机端卡片圆角、内边距与标题字号同步缩小。
+- **作品区折叠**：`≥1250px` 三列一行（桌面一屏看全，不依赖滚动）；`<1250px`（平板 / 窄笔记本）改单列堆叠，卡片宽度铺满容器、描述限宽 `62ch`、视觉带 176px；`≤767px` 手机端视觉带 150px、卡片圆角 20px、内边距 15/16px、标题 1.4rem、按钮字号 13px，按钮允许自然换行；矮屏桌面另有 `max-height: 860px` 收紧。
 - **导航**：桌面悬浮胶囊；手机仍一行容纳品牌 + 关于 + 作品 + GitHub，各项命中区 ≥ 44px；不使用汉堡菜单。
 - **触控**：`(hover:hover) and (pointer:fine)` 才启用 Spotlight / 倾斜 / 磁吸；触摸设备保留滚动 reveal 与静态质感。
-- **实测**：1440 / 1280 / 1024 / 768 / 390 / 360 / 320 / 1920 宽度均 `scrollWidth == innerWidth`，无横向溢出；控制台 0 error / 0 warning；外部请求 0。
+- **实测**：1440×900 / 1852×871 / 1920×1080 / 1366×768 / 1280×800 / 1024×768 / 768×1024 / 390×844 / 360×740 均 `scrollWidth == innerWidth`，无横向溢出；控制台 0 error / 0 warning；外部请求 0。作品区 `#work` 从顶部对齐（含 96px 导航偏移）后：1440×900 底边 842 ≤ 900、1852×871 底边 846 ≤ 871、1920×1080 底边 846 ≤ 1080、1366×768 底边 663 ≤ 768、1280×800 底边 660 ≤ 800，全部一屏完整可见。
 - **reduced-motion**：`@media (prefers-reduced-motion: reduce)` 下 `animation: none`、`transition: none`、`scroll-behavior: auto`，Canvas 不绘制，卡片 transform 无，内容全部直接可见。

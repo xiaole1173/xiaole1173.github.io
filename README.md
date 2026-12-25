@@ -29,7 +29,8 @@
 
 - 黑蓝色调：玄黑蓝底（`#02050c`）+ 电光蓝 `#3a80ff` / 冰蓝 `#86c6ff` / 冷白 `#f0f7ff`，全部颜色走 `:root` CSS 变量；无金、橙、粉紫。
 - 首屏：`bg.jpg` 多层冷调调色 + 暗角 + 噪点 + 扫描线 + 蓝色呼吸光晕 + 轻量 Canvas 蓝色雨丝；巨型中文标题逐字入场、关键字渐变流光；悬浮玻璃胶囊导航滚动收缩；顶部滚动进度条。
-- 其余：关键词跑马灯；About 巨型「工作原则」；非对称 Bento 作品卡（7/5 + 9/3）；卡片跟随鼠标的 Spotlight、轻微 3D 倾斜、边框发光；CTA 磁吸与斜向扫光；滚动 reveal（IntersectionObserver）。
+- 其余：关键词跑马灯；About 巨型「工作原则」；**紧凑三列作品区**（2026-12-25 按反馈压缩：旧版 7/5 + 9/3 大 Bento 弃用，三个项目等宽并排，视觉带 168px + 精简文案；桌面 ≥1250px 一屏看全，1440×900 实测整区 747px、1852×871 实测 750px，矮屏桌面自动收紧到 ~565px；<1250px 单列堆叠）；卡片跟随鼠标的 Spotlight、轻微 3D 倾斜、边框发光；CTA 磁吸与斜向扫光；滚动 reveal（IntersectionObserver）。
+- 作品区三个项目卡保留全部关键事实：课表小岛（个人项目 · 源码 + APK v0.3.6 下载）、Shadow Launcher（团队项目 · `ShadowLauncher-Dev-Team`，角色「项目负责人兼主开发」，源码 + v1.0.1 下载 + 官网）、Silicon Civilization（团队项目 · `vibe coding五里香`，贡献「组长 · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理」，源码）；顶部「全部源码」指向 GitHub 主页。
 - 性能与降级：无 WebGL / 无重库；无移动元素的 `filter: blur()`；唯一 `backdrop-filter` 是导航（14px）；指针/滚动写操作走 rAF；Canvas 离屏即停并清空；`prefers-reduced-motion: reduce` 下全部动画与过渡关闭且内容直接可见；无 JS 时内容同样可读。
 
 ## 发布方式
