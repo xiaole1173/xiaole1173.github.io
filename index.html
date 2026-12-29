@@ -2,398 +2,264 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#02050c">
+  <meta name="theme-color" content="#080b12">
   <title>xiaole1173 — 把想法做成能跑起来的东西</title>
-  <meta name="description" content="xiaole1173 的个人作品集：KeyFlow 键流、Shadow Launcher 与 Silicon Civilization。AI Agent、网页工具、桌面应用与移动端小工具。">
+  <meta name="description" content="xiaole1173 的个人作品集，收录 KeyFlow 键流、硅基文明、奶蛙乐园、课表小岛与 Shadow Launcher。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="xiaole1173 — 把想法做成能跑起来的东西">
-  <meta property="og:description" content="xiaole1173 的个人作品集：课表小岛、Shadow Launcher 与 Silicon Civilization。">
+  <meta property="og:title" content="xiaole1173 — 个人作品集">
+  <meta property="og:description" content="从个人开发到团队研究与游戏项目的作品集。">
   <meta property="og:url" content="https://xiaole1173.github.io/">
   <meta property="og:image" content="https://xiaole1173.github.io/preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/bg.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    // Progressive enhancement: only hide / choreograph content once JS is available.
-    document.documentElement.classList.add('js');
-  </script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.28-1.02-1.62-1.02-1.62-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.76 1.26 3.44.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  </svg>
 
-  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="xiaole1173，回到首页">
-        <img class="brand__avatar" src="assets/avatar.png" width="26" height="26" alt="" decoding="async">
-        <span class="brand__name">xiaole1173</span>
-      </a>
-      <div class="nav__links">
-        <a class="nav__link" href="#about">关于</a>
-        <a class="nav__link" href="#work">作品</a>
-        <a class="nav__link nav__link--github" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 xiaole1173（新窗口打开）">
-          <svg class="icon nav__github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="xiaole1173，回到首页"><img src="assets/avatar.png" width="34" height="34" alt=""><span>xiaole1173</span></a>
+      <div class="nav-links">
+        <a href="#work" data-nav-link>作品</a>
+        <a href="#about" data-nav-link>关于我</a>
       </div>
+      <a class="nav-github" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub <svg class="icon nav-arrow" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- ============================================================
-         HERO / 午夜信号
-         ============================================================ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <img class="hero__image" src="assets/bg.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-        <div class="hero__grade"></div>
-        <div class="hero__aura"></div>
-        <div class="hero__vignette"></div>
-        <canvas id="signal-rain" class="hero__rain" aria-hidden="true"></canvas>
-        <div class="hero__grain"></div>
-        <div class="hero__scan"></div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/bg.jpg" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
       </div>
-
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title" aria-label="把想法做成能跑起来的东西。">
-            <span class="hero__line" aria-hidden="true"><span class="char" style="--i:0">把</span><span class="char" style="--i:1">想</span><span class="char" style="--i:2">法</span><span class="char" style="--i:3">做</span><span class="char" style="--i:4">成</span></span>
-            <span class="hero__line hero__line--glow" aria-hidden="true"><span class="char" style="--i:5">能</span><span class="char" style="--i:6">跑</span><span class="char" style="--i:7">起</span><span class="char" style="--i:8">来</span><span class="char" style="--i:9">的</span></span>
-            <span class="hero__line" aria-hidden="true"><span class="char" style="--i:10">东</span><span class="char" style="--i:11">西</span><span class="char" style="--i:12">。</span></span>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="title-line"><span>把想法做成</span></span>
+            <span class="title-line title-accent"><span>能跑起来的</span></span>
+            <span class="title-line"><span>东西。</span></span>
           </h1>
-
-          <p class="hero__lede hero-reveal" style="--d: 980ms"><span class="hero__lede-line">我在大湾区大学读书，对 AI Agent、网页工具、桌面应用和移动端小工具感兴趣。</span><span class="hero__lede-line">能自己折腾的时间不算多，所以更看重把东西真的跑起来。</span></p>
-
-          <div class="hero__actions hero-reveal" style="--d: 1120ms">
-            <a class="btn btn--ice btn--lg btn--magnet" href="#work">
-              <span>看作品</span>
-              <svg class="icon btn__icon btn__icon--trail icon-down" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v12m0 0-4.2-4.2M10 15.5l4.2-4.2"/></svg>
-            </a>
-            <a class="btn btn--glass btn--lg btn--magnet" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer">
-              <svg class="icon btn__icon btn__icon--lead" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>GitHub</span>
-              <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-            </a>
+          <p class="hero-lead">我关注 AI Agent、网页工具、桌面应用和移动端工具，喜欢把想法做成能够实际使用的项目。</p>
+          <div class="actions hero-actions">
+            <a class="button button-primary" href="#work"><span>浏览作品</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer"><span>访问 GitHub</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a>
           </div>
         </div>
       </div>
+      <div class="hero-edge" aria-hidden="true"></div>
     </section>
 
-    <!-- ============================================================
-         KEYWORD MARQUEE
-         ============================================================ -->
-    <section class="signal-band" aria-label="关注领域">
-      <p class="sr-only">关注领域：AI Agent、Qt/QML、Kotlin、多智能体、Python、C++、Jetpack Compose、LLM。</p>
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <div class="marquee__group">
-            <span class="marquee__item">AI AGENT</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">QT/QML</span><span class="marquee__sep"></span>
-            <span class="marquee__item">KOTLIN</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">MULTI-AGENT</span><span class="marquee__sep"></span>
-            <span class="marquee__item">PYTHON</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">C++</span><span class="marquee__sep"></span>
-            <span class="marquee__item">JETPACK COMPOSE</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">LLM</span><span class="marquee__sep"></span>
-          </div>
-          <div class="marquee__group">
-            <span class="marquee__item">AI AGENT</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">QT/QML</span><span class="marquee__sep"></span>
-            <span class="marquee__item">KOTLIN</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">MULTI-AGENT</span><span class="marquee__sep"></span>
-            <span class="marquee__item">PYTHON</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">C++</span><span class="marquee__sep"></span>
-            <span class="marquee__item">JETPACK COMPOSE</span><span class="marquee__sep"></span>
-            <span class="marquee__item marquee__item--outline">LLM</span><span class="marquee__sep"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ABOUT / 人与原则
-         ============================================================ -->
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="about__ambient" aria-hidden="true"></div>
+    <section class="work section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="about__grid">
-          <div class="about__bio" data-reveal style="--reveal-delay: 80ms">
-            <h2 class="about__heading" id="about-title">关于我</h2>
-            <p class="about__lead">我在大湾区大学读书。课业不轻，能花在自己项目上的时间有限，所以更倾向于先把东西做成能跑的最小版本，再看要不要继续往下做——不求一开始就完整。</p>
-            <p class="about__text">我对 AI Agent、网页工具、桌面应用和移动端小工具感兴趣。能自己折腾的时间不算多，所以更看重把东西真的跑起来——大部分实现，是和 AI 一起写出来的。</p>
-
-            <div class="toolkit">
-              <p class="toolkit__label">常用技术栈</p>
-              <ul class="chip-list" aria-label="常用技术栈">
-                <li>Python</li>
-                <li>C++ / Qt</li>
-                <li>Kotlin</li>
-                <li>TypeScript</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="about__principle" data-reveal style="--reveal-delay: 170ms">
-            <h2 class="about__heading">工作原则</h2>
-            <p class="principle__lead">做多智能体实验时，我学到一条原则，也一直沿用到现在：</p>
-
-            <h2 class="principle" id="about-title" aria-label="确定性的部分，交给代码。开放的部分，交给模型。">
-              <span class="principle__pair principle__pair--code" data-index="01" aria-hidden="true">确定性的部分，<br><span class="principle__accent principle__accent--code">交给代码。</span></span>
-              <span class="principle__pair principle__pair--model" data-index="02" aria-hidden="true">开放的部分，<br><span class="principle__accent principle__accent--model">交给模型。</span></span>
-            </h2>
-
-            <p class="principle__note">规则、状态和边界由程序守住，语言与创意交给模型。出了问题，还能复现、回放、审计。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         WORK / 紧凑三列：桌面一屏看全（2026-12-25 按影反馈压缩）
-         ============================================================ -->
-    <section class="wk" id="work" aria-labelledby="work-title">
-      <div class="wk__ambient" aria-hidden="true"></div>
-      <div class="container wk__inner">
-        <header class="wk__head" data-reveal>
-          <div class="wk__head-left">
-            <h2 class="wk__title" id="work-title"><span class="wk__title-main">作品</span><span class="wk__title-tag">做出来，<span class="text-grad">跑起来。</span></span></h2>
-          </div>
-          <div class="wk__head-right">
-            <p class="wk__intro">两个个人项目，两个团队项目。从浏览器里的打字训练器、桌面启动器到多智能体实验台，源码都在 GitHub。</p>
-            <a class="wk__all" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer">
-              <span>全部源码</span>
-              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-            </a>
-          </div>
+        <header class="section-header" data-reveal>
+          <h2 id="work-title">作品<span>精选。</span></h2>
+          <p>从自己的网页工具，到团队研究和游戏开发。<br>每个项目都可以进一步查看源码或实际体验。</p>
         </header>
 
-        <div class="wk__grid">
-          <!-- 01 · KeyFlow 键流（个人项目，在线可玩） -->
-          <div class="wk__slot" data-reveal>
-            <article class="pc pc--keyflow" data-tilt aria-labelledby="p-keyflow-title">
-              <div class="pc__spot" aria-hidden="true"></div>
+        <div class="showcase-layout">
+          <div class="showcase-copy">
 
-              <div class="pc__visual pc__visual--keyflow">
-                <img class="pc__shot" src="assets/keyflow.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="KeyFlow 键流真实界面整图：英文打字训练，WPM 与准确率指标、逐字符着色的打字区、课程与自适应难度侧栏">
-              </div>              <div class="pc__body">
-                <p class="pc__meta">
-                  <span class="pc__num">01</span>
-                  <span class="pc__badge">个人项目</span><span class="pc__sep"></span>
-                  <span>网页应用</span><span class="pc__sep"></span>
-                  <span>在线可玩</span>
-                </p>
-                <h3 class="pc__title" id="p-keyflow-title">KeyFlow 键流 <span class="pc__title-en">Typing Trainer</span></h3>
-                <p class="pc__desc">桌面浏览器英文盲打训练器：实时 WPM 与准确率、12 课键位进阶、节奏训练、自适应难度、弱点复盘、连击与徽章；另含独立中文练习（汉字/分钟）。</p>
-
-                <ul class="tech-list" aria-label="KeyFlow 技术栈">
-                  <li>Vanilla JS</li>
-                  <li>Web Audio</li>
-                  <li>Canvas</li>
-                  <li>零依赖</li>
-                </ul>
-
-                <div class="pc__note">
-                  <p><span class="pc__note-k">实现</span><span>零构建 · 零网络 · 数据仅存本机</span></p>
-                  <p><span class="pc__note-k">素材</span><span>中文练习用原创小说节选 © 2026 影之风</span></p>
-                </div>
-
-                <div class="pc__footer">
-                  <div class="pc__actions">
-                    <a class="btn btn--ice btn--sm" href="https://xiaole1173.github.io/keyflow/" target="_blank" rel="noopener noreferrer">
-                      <span>在线试玩</span>
-                      <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-                    </a>
-                    <a class="btn btn--glass btn--sm" href="https://github.com/xiaole1173/keyflow" target="_blank" rel="noopener noreferrer">
-                      <svg class="icon btn__icon btn__icon--lead" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                      <span>查看源码</span>
-                    </a>
-                  </div>
-                  <span class="pc__license">© 2026 xiaole1173</span>
-                </div>
+          <article class="showcase-step is-active" id="keyflow" data-project-index="0" aria-labelledby="keyflow-title">
+            <div class="inline-shot" data-reveal><button class="image-trigger project-image" type="button" data-shot-title="KeyFlow 键流" aria-label="放大查看KeyFlow 键流的实际界面">
+  <img src="assets/keyflow.webp" width="1600" height="1000" alt="KeyFlow 实际打字训练界面，显示速度、准确率与练习课程" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button></div>
+            <div class="showcase-step-content" data-reveal>
+              <p class="project-kind">个人项目 · 网页应用</p>
+              <h3 id="keyflow-title">KeyFlow 键流</h3>
+              <p class="project-subtitle">英文打字训练器</p>
+              <p class="project-description">实时 WPM 与准确率、12 课键位进阶、节奏训练、自适应难度和弱点复盘，同时提供独立中文练习。</p>
+              <ul class="tech-list" aria-label="KeyFlow技术栈">
+            <li>Vanilla JS</li> <li>Web Audio</li> <li>Canvas</li>
+              </ul>
+              <p class="project-detail">无需构建与登录，训练数据仅保存在本机。中文练习素材为原创小说节选，© 2026 影之风。</p>
+              <div class="actions project-actions">
+          <a class="button button-primary" href="https://xiaole1173.github.io/keyflow/" target="_blank" rel="noopener noreferrer"><span>在线试玩</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg></a>
+          <a class="button button-secondary" href="https://github.com/xiaole1173/keyflow" target="_blank" rel="noopener noreferrer"><span>查看源码</span></a>
               </div>
-            </article>
-          </div>
-
-
-          <!-- 02 · 课表小岛（个人项目 · Android） -->
-          <div class="wk__slot" data-reveal style="--reveal-delay: 90ms">
-            <article class="pc pc--island" data-tilt aria-labelledby="p-island-title">
-              <div class="pc__spot" aria-hidden="true"></div>
-
-              <div class="pc__visual pc__visual--island">
-                <img class="pc__shot pc__shot--phone" src="assets/kebiao-island.webp" width="1080" height="1374" loading="lazy" decoding="async" alt="课表小岛真实周课表界面：学期与周次切换、周一到周五的课程色块与教室">
-              </div>              <div class="pc__body">
-                <p class="pc__meta">
-                  <span class="pc__num">02</span>
-                  <span class="pc__badge">个人项目</span><span class="pc__sep"></span>
-                  <span>GBU 专用</span><span class="pc__sep"></span>
-                  <span>移动端</span>
-                </p>
-                <h3 class="pc__title" id="p-island-title">课表小岛 <span class="pc__title-en">Kebiao Island</span></h3>
-                <p class="pc__desc">大湾区大学定制的课表客户端：SSO 同步本人课表、多学期切换、考试与成绩查询、通识 A–F 学分统计、上课提醒与桌面小组件。</p>
-
-                <ul class="tech-list" aria-label="课表小岛技术栈">
-                  <li>Kotlin</li>
-                  <li>Jetpack Compose</li>
-                  <li>Material 3</li>
-                  <li>MIT</li>
-                </ul>
-
-                <div class="pc__note">
-                  <p><span class="pc__note-k">隐私</span><span>教务凭据只加密存在本机（Android Keystore），不上传服务器</span></p>
-                </div>
-
-                <div class="pc__footer">
-                  <div class="pc__actions">
-                    <a class="btn btn--ice btn--sm" href="https://github.com/xiaole1173/gbu-kebiao-island" target="_blank" rel="noopener noreferrer">
-                      <svg class="icon btn__icon btn__icon--lead" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                      <span>查看源码</span>
-                      <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- 03 · Shadow Launcher（团队项目 · 开源） -->
-          <div class="wk__slot" data-reveal style="--reveal-delay: 90ms">
-            <article class="pc pc--shadow" data-tilt aria-labelledby="p-shadow-title">
-              <div class="pc__spot" aria-hidden="true"></div>
-
-              <div class="pc__visual pc__visual--shadow">
-                <img class="pc__shot" src="assets/shadow-launcher.webp" width="1375" height="900" loading="lazy" decoding="async" alt="Shadow Launcher 真实主界面整图：左侧 Launch / Download / Multiplayer / Settings 导航，雨夜壁纸主视觉与 Immersive Fight 4.2.4 1.0 启动面板">
-              </div>              <div class="pc__body">
-                <p class="pc__meta">
-                  <span class="pc__num">03</span>
-                  <span class="pc__badge pc__badge--team">团队项目</span><span class="pc__sep"></span>
-                  <span>开源</span><span class="pc__sep"></span>
-                  <span>桌面端</span>
-                </p>
-                <h3 class="pc__title" id="p-shadow-title">Shadow Launcher</h3>
-                <p class="pc__desc">开源免费的 Minecraft 启动器：C++ / Qt6 / QML 从零搭起，界面全部 QML 自绘。版本下载、Forge / Fabric 一键安装、正版登录、Modrinth 资源、多实例管理。</p>
-
-                <ul class="tech-list" aria-label="Shadow Launcher 技术栈">
-                  <li>C++</li>
-                  <li>Qt 6 / QML</li>
-                  <li>Windows</li>
-                  <li>AGPL-3.0</li>
-                </ul>
-
-                <div class="pc__note">
-                  <p><span class="pc__note-k">归属</span><strong>ShadowLauncher-Dev-Team</strong></p>
-                  <p><span class="pc__note-k">角色</span><strong>项目负责人兼主开发</strong></p>
-                </div>
-
-                <div class="pc__footer">
-                  <div class="pc__actions">
-                    <a class="btn btn--ice btn--sm" href="https://github.com/ShadowLauncher-Dev-Team/Shadow-Launcher-UI-Next" target="_blank" rel="noopener noreferrer">
-                      <svg class="icon btn__icon btn__icon--lead" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                      <span>查看源码</span>
-                      <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-                    </a>
-                    <a class="pc__site" href="https://shadowlauncher.cn" target="_blank" rel="noopener noreferrer" aria-label="Shadow Launcher 官网（新窗口打开）">
-                      <span>官网</span>
-                      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- 03 · Silicon Civilization（团队项目 · vibe coding五里香） -->
-          <div class="wk__slot" data-reveal style="--reveal-delay: 180ms">
-            <article class="pc pc--silicon" data-tilt aria-labelledby="p-silicon-title">
-              <div class="pc__spot" aria-hidden="true"></div>
-
-              <div class="pc__visual pc__visual--silicon">
-                <img class="pc__shot" src="assets/silicon-civilization.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Silicon Civilization 研究回放台真实界面整图：对局指标、获救进度折线图与事件时间线">
-              </div>              <div class="pc__body">
-                <p class="pc__meta">
-                  <span class="pc__num">04</span>
-                  <span class="pc__badge pc__badge--team">团队项目</span><span class="pc__sep"></span>
-                  <span>多智能体</span><span class="pc__sep"></span>
-                  <span>研究工具</span>
-                </p>
-                <h3 class="pc__title" id="p-silicon-title">Silicon Civilization <span class="pc__title-zh">硅基文明</span></h3>
-                <p class="pc__desc">三个 AI 值班员在有限资源下协商撤离；把模型言行与世界执行分开留痕，检验规则、权限与监督能否真正生效。含场景插件、日志回放与研究工作台。</p>
-
-                <ul class="tech-list" aria-label="Silicon Civilization 技术栈">
-                  <li>Python</li>
-                  <li>多智能体</li>
-                  <li>LLM</li>
-                  <li>MIT</li>
-                </ul>
-
-                <div class="pc__note pc__note--team">
-                  <p><span class="pc__note-k">团队</span><strong>vibe coding五里香</strong></p>
-                  <p><span class="pc__note-k">贡献</span><span><strong>组长</strong> · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理</span></p>
-                </div>
-
-                <div class="pc__footer">
-                  <div class="pc__actions">
-                    <a class="btn btn--ice btn--sm" href="https://github.com/xiaole1173/silicon-civilization" target="_blank" rel="noopener noreferrer">
-                      <svg class="icon btn__icon btn__icon--lead" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                      <span>查看源码</span>
-                      <svg class="icon btn__icon btn__icon--trail icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-                    </a>
-                  </div>
-                  <span class="pc__license">MIT · 本地部署</span>
-                </div>
-              </div>
-            </article>
-          </div>
+            </div>
+          </article>
+          <article class="showcase-step " id="silicon" data-project-index="1" aria-labelledby="silicon-title">
+            <div class="inline-shot" data-reveal><button class="image-trigger project-image" type="button" data-shot-title="硅基文明" aria-label="放大查看硅基文明的实际界面">
+  <img src="assets/silicon-civilization.webp" width="1600" height="1000" alt="硅基文明研究回放台，显示指标、获救进度曲线和时间线" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button></div>
+            <div class="showcase-step-content" data-reveal>
+              <p class="project-kind">课程团队项目 · 期末研究</p>
+              <h3 id="silicon-title">硅基文明</h3>
+              <p class="project-subtitle">Silicon Civilization</p>
+              <p class="project-description">三个 AI 值班员在有限资源下协商撤离，把模型言行与世界执行分开留痕，用于检验规则、权限与监督机制的有效性。</p>
+              <ul class="tech-list" aria-label="硅基文明技术栈">
+            <li>Python</li> <li>多智能体</li> <li>LLM</li>
+              </ul>
+              <div class="project-role">
+          <strong>vibe coding五里香</strong>
+          <p>我的贡献：组长 · 框架总搭建与问题修复 · 人工干预实验补充 · 研究报告正文整理</p>
         </div>
-
+              <div class="actions project-actions">
+          <a class="button button-primary" href="https://github.com/GBU-GEC019F/silicon-civilization/blob/main/docs/research-report.pdf" target="_blank" rel="noopener noreferrer"><span>阅读研究报告</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg></a>
+          <a class="button button-secondary" href="https://github.com/GBU-GEC019F/silicon-civilization" target="_blank" rel="noopener noreferrer"><span>查看源码</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="showcase-step " id="frog" data-project-index="2" aria-labelledby="frog-title">
+            <div class="inline-shot" data-reveal><button class="image-trigger project-image" type="button" data-shot-title="奶蛙乐园" aria-label="放大查看奶蛙乐园的实际界面">
+  <img src="assets/milk-frog-park.jpg" width="1280" height="800" alt="奶蛙乐园：午夜奶片的真实游戏主菜单" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button></div>
+            <div class="showcase-step-content" data-reveal>
+              <p class="project-kind">课程团队项目 · 3D 游戏</p>
+              <h3 id="frog-title">奶蛙乐园</h3>
+              <p class="project-subtitle">Milk Frog Park</p>
+              <p class="project-description">第一人称 3D 迷宫游戏。在废弃的儿童乐园中收集 24 片奶片、躲避奶蛙并找到出口，也可观看自动游玩的演示模式。</p>
+              <ul class="tech-list" aria-label="奶蛙乐园技术栈">
+            <li>Three.js</li> <li>JavaScript</li> <li>Web Audio</li>
+              </ul>
+              <div class="project-role">
+          <strong>vibe coding五里香</strong>
+          <p>我的贡献：核心玩法 · 场景与灯光 · 奶蛙追逐 AI · 片头运镜 · 演示模式及测试维护</p>
+        </div>
+              <div class="actions project-actions">
+          <a class="button button-primary" href="https://gbu-gec019f.github.io/milk-frog-park/" target="_blank" rel="noopener noreferrer"><span>在线试玩</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg></a>
+          <a class="button button-secondary" href="https://github.com/GBU-GEC019F/milk-frog-park" target="_blank" rel="noopener noreferrer"><span>查看源码</span></a>
+              </div>
+            </div>
+          </article>
+          </div>
+          <aside class="showcase-stage" aria-label="当前项目的真实界面">
+            <div class="stage-sticky">
+              <div class="stage-display">
+          <figure class="stage-screen is-active" data-stage-index="0" aria-hidden="false">
+            <button class="image-trigger stage-image" type="button" data-shot-title="KeyFlow 键流" aria-label="放大查看KeyFlow 键流的实际界面">
+  <img src="assets/keyflow.webp" width="1600" height="1000" alt="KeyFlow 实际打字训练界面，显示速度、准确率与练习课程" loading="eager" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button>
+          </figure>
+          <figure class="stage-screen " data-stage-index="1" aria-hidden="true">
+            <button class="image-trigger stage-image" type="button" data-shot-title="硅基文明" aria-label="放大查看硅基文明的实际界面">
+  <img src="assets/silicon-civilization.webp" width="1600" height="1000" alt="硅基文明研究回放台，显示指标、获救进度曲线和时间线" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button>
+          </figure>
+          <figure class="stage-screen " data-stage-index="2" aria-hidden="true">
+            <button class="image-trigger stage-image" type="button" data-shot-title="奶蛙乐园" aria-label="放大查看奶蛙乐园的实际界面">
+  <img src="assets/milk-frog-park.jpg" width="1280" height="800" alt="奶蛙乐园：午夜奶片的真实游戏主菜单" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button>
+          </figure>
+              </div>
+              <div class="stage-controls" role="group" aria-label="切换项目">
+          <button class="stage-tab" type="button" data-select-project="0" aria-pressed="true">KeyFlow</button>
+          <button class="stage-tab" type="button" data-select-project="1" aria-pressed="false">硅基文明</button>
+          <button class="stage-tab" type="button" data-select-project="2" aria-pressed="false">奶蛙乐园</button>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
+    <section class="more-projects section" aria-labelledby="more-title">
+      <div class="container">
+        <header class="section-header more-header" data-reveal>
+          <h2 id="more-title">更多作品<span>。</span></h2>
+        </header>
+        <div class="extra-grid">
+
+          <article class="extra-card" data-reveal aria-labelledby="shadow-title">
+            <div class="extra-media "><button class="image-trigger extra-image" type="button" data-shot-title="Shadow Launcher" aria-label="放大查看Shadow Launcher的实际界面">
+  <img src="assets/shadow-launcher.webp" width="1375" height="900" alt="Shadow Launcher 的实际主界面，含版本管理、启动面板和导航栏" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button></div>
+            <div class="extra-body">
+              <p class="project-kind">开源团队项目 · Windows 桌面应用</p>
+              <h3 id="shadow-title">Shadow Launcher</h3>
+
+              <p class="project-description">使用 C++、Qt6 与 QML 开发的开源 Minecraft 启动器，包含版本下载、加载器安装、正版登录、Modrinth 资源与多实例管理。</p>
+              <ul class="tech-list" aria-label="Shadow Launcher技术栈">
+            <li>C++</li> <li>Qt 6 / QML</li> <li>AGPL-3.0</li>
+              </ul>
+              <div class="project-role">
+          <strong>ShadowLauncher-Dev-Team</strong>
+          <p>我的贡献：项目负责人兼主开发</p>
+        </div>
+              <div class="actions project-actions">
+          <a class="button button-primary" href="https://shadowlauncher.cn/" target="_blank" rel="noopener noreferrer"><span>访问官网</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg></a>
+          <a class="button button-secondary" href="https://github.com/ShadowLauncher-Dev-Team/Shadow-Launcher-UI-Next" target="_blank" rel="noopener noreferrer"><span>查看源码</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="extra-card" data-reveal aria-labelledby="island-title">
+            <div class="extra-media extra-media-phone"><button class="image-trigger extra-image" type="button" data-shot-title="课表小岛" aria-label="放大查看课表小岛的实际界面">
+  <img src="assets/kebiao-island.webp" width="1080" height="1374" alt="课表小岛真实的周课表界面，展示课程色块、学期与周次切换" loading="lazy" decoding="async">
+  <span class="image-expand" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-expand"/></svg></span>
+</button></div>
+            <div class="extra-body">
+              <p class="project-kind">个人项目 · Android 应用</p>
+              <h3 id="island-title">课表小岛</h3>
+              <p class="project-subtitle">Kebiao Island</p>
+              <p class="project-description">面向校园教务场景的课表客户端，支持 SSO 同步、多学期切换、考试与成绩查询、通识学分统计、上课提醒及桌面小组件。</p>
+              <ul class="tech-list" aria-label="课表小岛技术栈">
+            <li>Kotlin</li> <li>Jetpack Compose</li> <li>Material 3</li>
+              </ul>
+              <p class="project-detail">教务凭据通过 Android Keystore 加密保存在本机。</p>
+              <div class="actions project-actions">
+          <a class="button button-primary" href="https://github.com/xiaole1173/gbu-kebiao-island" target="_blank" rel="noopener noreferrer"><span>查看源码</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-copy" data-reveal>
+          <h2 id="about-title">关于我<span>。</span></h2>
+          <p>我在读大学，课业与项目并行，因此更倾向于先把东西做成能跑的最小版本，在实践中逐步完善。</p>
+          <p>我关注 AI Agent、网页工具、桌面应用与移动端小工具，大部分实现都在和 AI 一起探索的过程中完成。</p>
+          <ul class="tech-list about-tech" aria-label="常用技术栈"><li>Python</li><li>C++ / Qt</li><li>Kotlin</li><li>TypeScript</li></ul>
+        </div>
+        <div class="principle" data-reveal>
+          <h3>工作原则</h3>
+          <blockquote><span>确定性的部分，交给代码。</span><span>开放的部分，交给模型。</span></blockquote>
+          <p>规则、状态和边界由程序守住，语言与创意交给模型。出了问题，还能复现、回放、审计。</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ============================================================
-       FOOTER / 信号继续
-       ============================================================ -->
-  <footer class="site-footer" id="contact" aria-labelledby="footer-title">
-    <svg class="site-footer__rings" viewBox="0 0 760 760" aria-hidden="true" focusable="false">
-      <circle cx="590" cy="560" r="70"/>
-      <circle cx="590" cy="560" r="150"/>
-      <circle cx="590" cy="560" r="250"/>
-      <circle cx="590" cy="560" r="370"/>
-      <circle cx="590" cy="560" r="510"/>
-      <circle class="site-footer__core" cx="590" cy="560" r="7"/>
-    </svg>
-
-    <div class="container site-footer__inner">
-      <div class="site-footer__main" data-reveal>
-        <h2 class="site-footer__title" id="footer-title">下一个想法，<br>也要 <span class="text-grad">跑起来。</span></h2>
-        <a class="github-cta" href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 xiaole1173（新窗口打开）">
-          <span class="github-cta__icon" aria-hidden="true">
-            <img class="github-cta__avatar" src="assets/avatar.png" width="32" height="32" alt="" decoding="async">
-          </span>
-          <span class="github-cta__text">
-            <strong>github.com/xiaole1173</strong>
-          </span>
-          <span class="github-cta__arrow" aria-hidden="true">
-            <svg class="icon icon-arrow" viewBox="0 0 20 20" focusable="false"><path d="M5.5 14.5 14.5 5.5m-7.5 0h7.5v7.5"/></svg>
-          </span>
-        </a>
-      </div>
-
-      <div class="site-footer__bottom" data-reveal style="--reveal-delay: 120ms">
-        <p class="site-footer__copy">© 2026 xiaole1173</p>
-        <p class="site-footer__note">GitHub Pages 托管 <span class="dot" aria-hidden="true"></span> 零第三方请求 <span class="dot" aria-hidden="true"></span> 字体自托管</p>
-        <a class="site-footer__top" href="#top"><span>回到顶部</span><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16.5V4m0 0-4.2 4.2M10 4l4.2 4.2"/></svg></a>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>© 2026 xiaole1173</span>
+      <div class="footer-links">
+        <a href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a>
+        <a href="#top">回到顶部 <svg class="icon footer-up" aria-hidden="true"><use href="#icon-arrow-down"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title">项目截图</h2>
+      <button class="lightbox-close" type="button" aria-label="关闭截图"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <img class="lightbox-image" alt="">
+  </dialog>
 </body>
 </html>
